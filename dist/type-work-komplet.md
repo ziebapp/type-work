@@ -1,10 +1,10 @@
-# Konstrukcja liter — instrukcja w jednym pliku
+# Type work — konstrukcja liter, instrukcja w jednym pliku
 
 Złożone automatycznie z plików instrukcji. Odesłania w tekście (np. `geometria-liter.md`, punkt 10) wskazują części tego dokumentu oznaczone komentarzem „plik: …”.
 
 <!-- plik: SKILL.md -->
 
-# Konstrukcja liter
+# Type work — konstrukcja liter
 
 ## Zasada nadrzędna
 

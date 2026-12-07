@@ -1,9 +1,9 @@
 ---
-name: konstrukcja-liter
+name: type-work
 description: Zasady projektowania i poprawiania liter oraz krojów pisma — konstrukcja glifów, proporcje i korekty optyczne, odsadki, kerning i pary kerningowe, mastery, interpolacja, odmiana cienka lub gruba budowana z gotowego konturu, fonty zmienne, kursywa, polskie znaki, budowa i kontrola plików OTF/TTF/UFO. Użyj zawsze, gdy zadanie dotyczy fontu, kroju, litery, glifu, znaku diakrytycznego, odstępów między literami albo rodziny odmian — także przy drobnej poprawce jednego znaku, ocenie cudzego kroju, generowaniu fontu skryptem i wtedy, gdy użytkownik zgłasza, że litera „źle wygląda” (type design, glyph, spacing, sidebearings, kerning, variable font, designspace, interpolation, font master).
 ---
 
-# Konstrukcja liter
+# Type work — konstrukcja liter
 
 ## Zasada nadrzędna
 
