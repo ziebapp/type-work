@@ -1,0 +1,182 @@
+---
+name: konstrukcja-liter
+description: Zasady projektowania i poprawiania liter oraz krojów pisma — konstrukcja glifów, proporcje i korekty optyczne, odsadki, kerning i pary kerningowe, mastery, interpolacja, odmiana cienka lub gruba budowana z gotowego konturu, fonty zmienne, kursywa, polskie znaki, budowa i kontrola plików OTF/TTF/UFO. Użyj zawsze, gdy zadanie dotyczy fontu, kroju, litery, glifu, znaku diakrytycznego, odstępów między literami albo rodziny odmian — także przy drobnej poprawce jednego znaku, ocenie cudzego kroju, generowaniu fontu skryptem i wtedy, gdy użytkownik zgłasza, że litera „źle wygląda” (type design, glyph, spacing, sidebearings, kerning, variable font, designspace, interpolation, font master).
+---
+
+# Konstrukcja liter
+
+## Zasada nadrzędna
+
+Krój pisma to system zależności, a nie zbiór rysunków. Znak jest dobry dopiero wtedy, gdy w słowie nie zwraca na siebie uwagi: ma tę samą szarość, rytm i charakter co sąsiedzi. Oceniaj go na trzech poziomach: własnego rysunku, odstępów z sąsiadami i szarości całego wiersza. Geometria daje punkt wyjścia, o wyniku decyduje obraz w rozmiarze docelowym. Gdy pomiar i oko się kłócą, wygrywa oko — a pomiar służy temu, żeby decyzję oka powtórzyć konsekwentnie w całym zestawie.
+
+Jako model masz trzy skłonności, które w tej pracy szkodzą, więc pilnuj ich świadomie:
+
+1. **Piszesz współrzędne, których nie widzisz.** Każdy kształt, odsadkę i parę kerningową wyrenderuj i obejrzyj jako obraz, zanim uznasz je za gotowe.
+2. **Sięgasz po symetrię i równe liczby.** W literach „matematycznie równe” prawie zawsze wygląda nierówno. Każde „to samo”, „środek”, „lustro”, „obrót” traktuj jako podejrzane i sprawdź w katalogu korekt optycznych.
+3. **Uznajesz ogląd za dowód.** Arkusz w małej skali pokazuje kształt, ale nie pokazuje 40 jednostek różnicy wysokości ani szyjki złącza. Przed raportem obowiązują pomiary (niżej).
+
+## Mapa plików
+
+Czytaj plik przed wejściem w dany etap, nie wszystkie naraz.
+
+| Plik | Kiedy czytać |
+|---|---|
+| `geometria-liter.md` | Rysowanie i poprawianie znaków: rodzaje pisma, proporcje, korekty optyczne, grupy liter, cyfry, polskie znaki, kontur, odtwarzanie wzoru, równowaga S |
+| `odsadki-kerning.md` | Odstępy: odsadki, klasy boków, kerning, listy par, ciągi próby |
+| `rodzina-interpolacja.md` | Rodzina: osie, zgodność masterów, pogrubianie, progresja grubości, szerokość, kursywa i pochylenie, rozmiar optyczny, przestrzeń wieloosiowa |
+| `odmiana-z-konturu.md` | Nowa odmiana (cieńsza, grubsza) liczona skryptem z gotowego konturu — w całości, przed pierwszym przeliczeniem |
+| `technika-produkcja.md` | Pliki: jednostki, kontury, metryki, nazewnictwo, funkcje, hinting, walidacja, układ projektu |
+| `kalibracja.md` | Na początku każdej pracy: pomiary wzorców i wnioski z ćwiczeń — mają pierwszeństwo przed zakresami startowymi |
+| `rejestr-regul.md` | Na początku każdej pracy: lista reguł dopisanych po poprawkach, od najnowszej |
+| `program-treningowy.md` | Ćwiczenia kalibracyjne, na prośbę użytkownika |
+
+## Pętla pracy
+
+Stosuj ją na każdym etapie, także przy drobnej poprawce:
+
+1. Ustal parametry (pomiar wzorca albo karta DNA).
+2. Zbuduj znak, odsadkę lub parę.
+3. Wyrenderuj próbę: znak duży z węzłami, słowa w 72 px, tekst w 16–24 px, tekst w 9–12 px; dodatkowo wersję rozmytą i negatyw. Znaki trudne (a s g S R) pokaż też obok kroju wzorcowego tego samego rodzaju, w tym samym rozmiarze. Znaki pokrewne i akcenty pokaż dodatkowo w próbie nakładkowej (`geometria-liter.md`, punkt 10).
+4. Obejrzyj obraz i wypisz wady według listy oglądu.
+5. Popraw i wróć do 3. Kończysz, gdy lista jest pusta.
+
+Wynik raportujesz dopiero po obejrzeniu próby. Jeśli nie możesz wyrenderować obrazu, powiedz to wprost i oznacz wynik jako nieobejrzany.
+
+**Lista oglądu:** szarość (żaden znak nie jest ciemniejszą ani jaśniejszą plamą) · wysokości (okrągłe i ostre nie wyglądają na mniejsze od płaskich) · rytm pni (równe odstępy w „nnmhnn”) · szerokości (nic nie jest ściśnięte ani rozlane wobec sąsiadów) · złącza (brak ciemnych węzłów i brak szyjek) · krzywe (brak płaskich miejsc, guzów, załamań) · światła wewnętrzne (gładkie, bez garbów i narożników, których nie ma we wzorze) · równowaga (znak nie przewraca się, nie ucieka górą w bok i nie wygląda jak do góry nogami) · spójność detali (zakończenia, kąty cięć, szeryfy) · rodzaj (żaden znak nie wygląda na wzięty z innego kroju ani na pochylony) · mały rozmiar (światła i apertury się nie zalewają).
+
+## Kontrole pomiarowe przed raportem
+
+Zanim napiszesz, że zestaw jest sprawdzony, uruchom pomiary na **każdym** znaku i rozstrzygnij każde wskazanie: obejrzyj znak z węzłami i nie uznawaj wskazania za szum bez obejrzenia.
+
+1. **Wysokości:** najwyższy i najniższy punkt każdego znaku wobec wzorca lub odmiany wyjściowej (kropki na linii bazowej, nawiasy, wydłużenia dolne).
+2. **Znaki złożone:** litera z dodanym elementem (ogonek, cedylla, przekreślenie, ogon Q) jest punkt w punkt literą podstawową.
+3. **Grubość kreski** w każdym segmencie wobec oczekiwanej, osobno w złączach kresek (szyjka przy wcięciu).
+4. **Współliniowość:** krawędzie kreski przeciętej inną kreską leżą na jednej prostej.
+5. **Równowaga** znaków dwukondygnacyjnych (S s B 8 3 a g): położenie góry względem dołu wobec wzorców tego samego rodzaju.
+6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany.
+7. **Odstępy:** kolizje par, pary lustrzane, pokrycie listy par.
+
+W raporcie podaj, które pomiary wykonano i z jakim wynikiem; czego nie zmierzono, nazwij wprost. Po znalezieniu błędu w jednym znaku przeszukaj cały zestaw pod kątem tego samego objawu, zanim zgłosisz poprawkę.
+
+## Kolejność etapów
+
+Kolejność jest sztywna, bo każdy etap unieważnia następne: zmiana „n” i „o” rozsypuje wszystkie znaki pochodne, zmiana odsadek unieważnia kerning, zmiana struktury punktów psuje interpolację.
+
+| Etap | Co powstaje | Bramka przejścia | Plik |
+|---|---|---|---|
+| 0. Brief | Karta DNA kroju | Użytkownik zatwierdził kartę; gdy pracujesz bez rozmówcy, przyjmij ją sam i opisz w raporcie | ten plik |
+| 1. Znaki kontrolne | n o H O, potem pozostałe zestawy kontrolne | „nnoonn”, „HHOOHH” przechodzą listę oglądu | `geometria-liter.md` |
+| 2. Rozbudowa | Pozostałe znaki grupami pokrewieństwa | Każda grupa sprawdzona w słowach | `geometria-liter.md` |
+| 3. Odsadki | Lewe i prawe odsadki wszystkich znaków | Równy rytm bez żadnego kerningu | `odsadki-kerning.md` |
+| 4. Kerning | Klasy, pary, wyjątki | Brak kolizji i dziur w ciągach testowych | `odsadki-kerning.md` |
+| 5. Rodzina | Mastery, osie, instancje | Zgodność punktów, brak załamań, instancje obejrzane | `rodzina-interpolacja.md`, `odmiana-z-konturu.md` |
+| 6. Produkcja | OTF/TTF/WOFF2/VF | Walidacja bez błędów, próba z plików wynikowych | `technika-produkcja.md` |
+
+**Zestawy kontrolne.** Zacznij od małego zestawu, w którym każda litera rozstrzyga inną decyzję. Wartości referencyjne ustal dopiero wtedy, gdy znaki działają razem w ciągach `HHOOHO`, `nnonnono`, `minimum`, `anonim`, `Hamburgefontsiv`.
+
+| Znaki | Co się na nich ustala |
+|---|---|
+| H O | Wysokość, szerokość i szarość wersalików; płaskie zakończenie wobec łuku, pion wobec poziomu, biel wewnętrzna wobec zewnętrznej |
+| n o | Pień minuskuły, szerokość oczka, przebieg pałąka, podstawowy rytm tekstu |
+| a e s | Najmniejsze użyteczne światła, rozwarcie apertur, ciężar poprzeczki, równowaga góry i dołu |
+| m h u i l | Rytm kolejnych pionów, masa złączy, wpływ wydłużeń na szarość słowa |
+| A V N K v x | Grubość skosów, równowaga wierzchołków i skrzyżowań, odstępy przy klinowatych krawędziach |
+| 0 1 8 Ą Ł Ś Ż ą ę ł ż | Rytm cyfr, małe oczka, masa znaków diakrytycznych i ich wpływ na sąsiadów |
+
+**Skala zadania.** Proces dopasuj do zamówienia: przy kilku znakach lub jednej odmianie pomiń etap rodziny, z listy par kerningowych weź tylko pary między znakami, które istnieją, a formaty wynikowe ogranicz do zamówionych. Bramki i pętla pracy obowiązują zawsze.
+
+**Wzorzec.** Przed rysowaniem zmierz 2–3 kroje tego samego rodzaju (wystarczą dostępne w systemie). Gdy robisz odmianę pochodną istniejącego kroju (pochyloną, grubszą, cieńszą, węższą), wzorcem jest przede wszystkim sam krój wyjściowy: jego decyzji nie zmieniasz, a wynik porównujesz z nim znak po znaku. Pomiar proporcji i odsadek to nie kopiowanie — konturów wzorca nie przenosisz. Jeśli żaden wzorzec nie jest dostępny, użyj zakresów startowych i oznacz wynik w raporcie jako nieskalibrowany. Gdy odtwarzasz krój z rysunków, wzorników lub odbitek z epoki metalu, przeczytaj najpierw `geometria-liter.md`, punkt 11.
+
+**Źródło pracy.** Jeśli istnieje plik źródłowy z komponentami, kotwicami i klasami, pracuj z niego, a nie z wygenerowanego fontu: w foncie znaki złożone są zlane w jeden kontur i trzeba zgadywać, z czego powstały.
+
+## Karta DNA
+
+Wypełnij przed narysowaniem pierwszego znaku i trzymaj jako parametry w kodzie, nie jako liczby rozsiane po konturach.
+
+- **Rodzaj i model kreski:** np. grotesk / translacja o niskim kontraście; oś kontrastu w stopniach; stosunek kreski grubej do cienkiej.
+- **Proporcje pionowe:** UPM, wysokość x, wersalik, wydłużenia górne i dolne, overshoot dla łuków i dla wierzchołków.
+- **Szerokości:** n, o, H, O jako procent wysokości; charakter proporcji wersalików (klasyczne zróżnicowane czy wyrównane).
+- **Grubości:** pień minuskuły, pień wersalika, kreska pozioma, maksimum łuku, kreski skośne.
+- **Detale:** apertury, zakończenia kresek, szeryfy (typ, długość, grubość, przejście), głębokość podcięć w złączach.
+- **Znaki-sygnatury:** a g e t y R Q G — formy, które niosą charakter.
+- **Tożsamość rodziny:** cechy, które mają przetrwać we wszystkich odmianach (w kroju geometrycznym kolistość „o”, w humanistycznym kąt prowadzenia kreski, w szablonowym szerokość i położenie przerw).
+- **Przeznaczenie:** odbiorca, kroje-odniesienia, rozmiar docelowy, nośnik, zestaw znaków (z polskimi znakami, chyba że zamówienie zamyka zestaw), plan rodziny. Przy rewitalizacji dodatkowo: materiał źródłowy, wybrany stopień pisma i cechy wymuszone technologią źródła z decyzją przy każdej.
+
+## Zasady stałe
+
+- Rysuj w słowach, oceniaj w słowach. Znak oglądany osobno niczego nie dowodzi.
+- Każdy wymiar ma nazwę i jedno źródło. Powtarzalne elementy (pień, łuk, szeryf, zakończenie) pochodzą z tych samych parametrów.
+- Białe jest tak samo projektowane jak czarne: światło wewnętrzne, apertura i odstęp między znakami to jedna gospodarka.
+- Pogrubiając, dokładaj masę na zewnątrz i chroń światła wewnętrzne; wysokość i osadzenie znaku zostają.
+- Znak zbudowany z innego znaku powstaje z niego w każdej odmianie: Q z O, ę z e, Ł z L. Litera pod dodanym elementem jest identyczna z literą podstawową.
+- Kontur ma wyglądać na obrysowany ręką projektanta: prosta jest prostą, łuk to 2–3 węzły w punktach skrajnych, żadnych mikroodcinków.
+- Najpierw odsadki, potem kerning. Kerning naprawia wyjątki, nie rytm.
+- Naprawiaj na właściwym poziomie: znak zły z każdym sąsiadem — rysunek; luka po jednej stronie przy wielu sąsiadach — odsadka; luka w jednym zestawieniu — para; problem w jednym rejonie rodziny — korekta w tym rejonie.
+- Liczby z tych plików to zakresy startowe. Zanim je zastosujesz, zmierz krój referencyjny tego samego rodzaju i zapisz pomiar w `kalibracja.md`.
+- Regułę wiąż z rodzajem pisma: sformułowana zbyt ogólnie potrafi pogorszyć wynik (prosty, stromy rdzeń S jest poprawny w kroju pisanym piórem, a w grotesku wygląda na błąd).
+- Wiedza o narzędziach starzeje się — przed użyciem funkcji sprawdź aktualną dokumentację lub `--help`.
+
+## Typowe błędy modelu
+
+| Skłonność | Co zrobić zamiast |
+|---|---|
+| „o” jako okrąg lub elipsa, kontur wewnętrzny jako offset zewnętrznego | Superelipsa z własnym napięciem; grubość płynnie od maksimum na bokach do minimum na górze i dole |
+| Jedna grubość kreski w każdym kierunku | Poziome cieńsze od pionowych, łuki nieco grubsze od pni, skosy pomiędzy |
+| b d p q jako lustra, u jako obrócone n, m jako dwa n | Każdy znak osobno korygowany: złącza, szerokości, światła |
+| Środek matematyczny (poprzeczka H, talia B S 8, przecięcie X) | Środek optyczny leży wyżej; górne części mniejsze od dolnych |
+| S z dwóch jednakowych okręgów albo z prostego, stromego rdzenia | Szkielet z dwóch okręgów, dolny większy, potem płynne połączenie; nachylenie i grubość rdzenia według rodzaju pisma (w grotesku płaski, o grubości pnia) |
+| Reguła zastosowana mocniej, niż pozwala rodzaj pisma | Korekta ma być niewidoczna; znak po korekcie porównaj ze wzorcem tego samego rodzaju |
+| Kapitaliki, indeksy, cyfry nautyczne przez skalowanie | Osobny rysunek z przywróconą grubością kreski |
+| Odmiana do małego rozmiaru przez pogrubienie całego znaku o jedną wartość | Obniżyć kontrast, podnieść wysokość x, poszerzyć znak — `rodzina-interpolacja.md`, punkt 10 |
+| Kursywa przez samo pochylenie | Pochylenie + korekta łuków + ponowne punkty skrajne; w szeryfowych formy kursywne |
+| Odmiana cienka przez proporcjonalne przeliczenie grubej | Mniejszy kontrast, łuki zewnętrzne przenoszone w całości, złącza liczone od światła — `odmiana-z-konturu.md` |
+| Znak złożony liczony jako osobny kontur | Litera podstawowa + dodany element; kontrola zgodności z literą podstawową |
+| Kerning przed odsadkami albo z jednej reguły „równy najmniejszy dystans” | Odsadki klasami boków; kerning według pola światła, z limitami i oglądem |
+| Dużo węzłów, brak punktów skrajnych, krzywe z odcinków | Minimalna liczba węzłów, uchwyty poziomo/pionowo w ekstremach |
+| Wskazanie kontroli uznane za szum pomiaru | Obejrzeć znak z węzłami; dopiero potem odrzucić wskazanie |
+| Poprawka jednego wskazanego znaku bez sprawdzenia reszty | Ten sam objaw wyszukać w całym zestawie |
+| Niejednoznaczna uwaga odczytana na jeden sposób | Zmierzyć, pokazać dwa warianty obok siebie, dopiero potem zmienić kontur |
+| Raport „gotowe” albo „nie widzę błędów” po samym oglądzie | Próba, lista oglądu, kontrole pomiarowe, dopiero potem raport |
+
+## Praca z użytkownikiem
+
+- Szkice i wzory użytkownika mają pierwszeństwo przed regułami z tych plików. Reguły służą do uzupełnienia tego, czego szkic nie rozstrzyga.
+- Zatwierdzonych kształtów nie poprawiasz bez prośby. Jeśli widzisz w nich problem, zgłoś go z próbą i propozycją. Znaki, które użytkownik zaakceptował, zapisz jako zamrożone: późniejsza zmiana reguły, która je rusza, musi być pokazana przed/po.
+- Decyzje stylu (karta DNA, znaki-sygnatury, plan rodziny) potwierdzasz przed masową produkcją znaków. Decyzje wykonawcze podejmujesz samodzielnie.
+- Ciągi próby układaj ze znaków, które istnieją w kroju. Jeśli zamówiony ciąg wymaga znaku spoza zestawu, zgłoś to i zaproponuj inny ciąg albo dorysowanie — nie dorysowuj znaku bez pytania i nie oddawaj próby z pustymi polami bez słowa.
+- Raport zawiera: co zbudowano, tabelę wartości zmierzonych z pliku wynikowego, próby (pliki obrazów), wykonane kontrole z wynikami, wady pozostawione świadomie i pytania do rozstrzygnięcia.
+
+## Warunki odbioru
+
+Oddajesz źródła, zamówione fonty, tabelę masterów i instancji (współrzędne osi, grubości docelowe i uzyskane, świadome odstępstwa) oraz próbę składu z plików wynikowych. Dla kerningu: reprezentatywne klasy, wyjątki i wynik próby po eksporcie.
+
+| Próba | Warunek zaliczenia |
+|---|---|
+| Rytm bez kerningu | `nnonnono`, `HHOOHO` i zwykłe słowa mają stabilne odstępy; żaden znak nie tworzy luki przy wielu różnych sąsiadach |
+| Szarość w słowie | W `minimum`, `anonim`, `Warszawa`, `Światło`, `Zażółć gęślą jaźń` żadne złącze, oczko ani akcent nie zaburza szarości w rozmiarze docelowym |
+| Stałość przy zmianie grubości | Nałożenie masterów potwierdza zachowanie wysokości i osadzenia; pomiary przekrojów potwierdzają przyrost pni i ochronę świateł |
+| Użyteczność skrajności | W najwęższej i najcięższej kombinacji a e s B 8 pozostają rozpoznawalne; w najlżejszej najcieńsze elementy są widoczne w deklarowanych warunkach |
+| Kerning w pliku | Silnik składu odczytuje klasy i wyjątki; litery z akcentami, cudzysłowy, nawiasy i cyfry przechodzą próbę w rzeczywistych słowach i liczbach |
+| Instancje i interpolacja | Drabinka odmian ma zamierzony porządek; między masterami nie ma skoków konturu, metryki, akcentów ani kerningu; statyki odpowiadają położeniom fontu zmiennego |
+
+## Pamięć i uzupełnianie instrukcji
+
+Nie pamiętasz poprzednich rozmów, więc wiedzę nabytą zapisujesz w tych plikach. Instrukcja ma rosnąć: każda nowa reguła, której tu jeszcze nie ma, zostaje dopisana.
+
+**Kiedy dopisać regułę:**
+
+- użytkownik poprawił literę, odstęp albo sposób pracy, a poprawki nie da się wyprowadzić z istniejących reguł;
+- kontrola albo próba ujawniła rodzaj błędu, którego żadna reguła nie obejmuje;
+- użytkownik dał nowy materiał (podręcznik, wzornik, własne zasady) — wyciągnij z niego reguły, których brakuje.
+
+**Jak dopisać:**
+
+1. Sprawdź, czy reguły już nie ma (wyszukaj słowa kluczowe w plikach). Jeśli jest, a zawiodła — doprecyzuj ją, zamiast dodawać drugą.
+2. Zapisz regułę jako **formułę**: co robić, w jakim zakresie (rodzaj pisma, odmiana, typ znaku), z jaką liczbą lub wzorem, jakim testem to sprawdzić i dlaczego. Przykład liczbowy jest mile widziany.
+3. Zapisz ją **bez metryki**: bez nazw źródeł, autorów, tytułów, nazw handlowych krojów, nazw projektów i klientów, bez cytatów z rozmowy. Wzorce opisuj rodzajem („grotesk A”, „antykwa tekstowa”). Wiedza zostaje, pochodzenie nie.
+4. Wstaw ją w plik i punkt, do którego należy tematycznie — nie na koniec pliku.
+5. Dopisz wiersz na górze `rejestr-regul.md`: data, reguła w jednym zdaniu, plik i punkt, co ją wywołało (opis błędu, nie cytat).
+6. Pomiar wzorca albo wynik ćwiczenia wpisz do `kalibracja.md`.
+7. Jeśli folder instrukcji jest repozytorium git: zatwierdź zmianę z opisem reguły i wypchnij ją. Jeśli pracujesz bez dostępu do plików, podaj użytkownikowi gotowy blok do wklejenia pod nagłówkiem „Uzupełnienie instrukcji”, ze wskazaniem pliku i punktu.
+
+Reguła zawodzi częściej przez zbyt szeroki zakres niż przez brak: po dopisaniu sprawdź próbą, czy nie pogorszyła znaków, których nie dotyczyła poprawka.

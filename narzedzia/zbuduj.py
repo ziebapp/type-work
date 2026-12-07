@@ -1,0 +1,41 @@
+"""Składa instrukcję w jeden plik i pakuje skill: python3 narzedzia/zbuduj.py
+- dist/konstrukcja-liter-komplet.md — wszystkie pliki po kolei, dla modeli bez obsługi skilli
+- dist/konstrukcja-liter.skill — paczka do wgrania w aplikacji (archiwum zip z folderem skilla)
+- kontrola: w plikach instrukcji nie może być nazw źródeł, krojów, projektów ani cytatów z rozmów"""
+import os, re, sys, zipfile
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+ORDER = ['SKILL.md', 'geometria-liter.md', 'odsadki-kerning.md', 'rodzina-interpolacja.md', 'odmiana-z-konturu.md',
+         'technika-produkcja.md', 'kalibracja.md', 'rejestr-regul.md', 'program-treningowy.md']
+# słowa, które nie powinny się pojawić w instrukcji bez metryki; listę uzupełniaj przy każdym nowym źródle
+BANNED = [r'użytkownik: „', r'https?://']
+extra = os.path.join(ROOT, 'narzedzia', 'zakazane.txt')
+if os.path.exists(extra):
+    BANNED += [l.strip() for l in open(extra, encoding='utf-8') if l.strip() and not l.startswith('#')]
+
+bad = []
+parts = []
+for name in ORDER:
+    text = open(os.path.join(ROOT, name), encoding='utf-8').read()
+    for pat in BANNED:
+        for m in re.finditer(pat, text):        # wielkość liter ma znaczenie: nazwy własne piszemy wielką literą
+            line = text.count('\n', 0, m.start()) + 1
+            bad.append('%s:%d  %s' % (name, line, m.group(0)))
+    if name == 'SKILL.md':                       # bez nagłówka YAML w wersji jednoplikowej
+        text = re.sub(r'^---\n.*?\n---\n', '', text, count=1, flags=re.S)
+    parts.append('<!-- plik: %s -->\n\n%s' % (name, text.strip()))
+
+os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
+head = ('# Konstrukcja liter — instrukcja w jednym pliku\n\n'
+        'Złożone automatycznie z plików instrukcji. Odesłania w tekście (np. `geometria-liter.md`, punkt 10) '
+        'wskazują części tego dokumentu oznaczone komentarzem „plik: …”.\n\n')
+out = os.path.join(ROOT, 'dist', 'konstrukcja-liter-komplet.md')
+open(out, 'w', encoding='utf-8').write(head + '\n\n---\n\n'.join(parts) + '\n')
+skill = os.path.join(ROOT, 'dist', 'konstrukcja-liter.skill')
+with zipfile.ZipFile(skill, 'w', zipfile.ZIP_DEFLATED) as z:
+    for name in ORDER:
+        z.write(os.path.join(ROOT, name), 'konstrukcja-liter/' + name)
+print('zapisano', os.path.relpath(out, ROOT), os.path.getsize(out), 'B;', os.path.relpath(skill, ROOT), os.path.getsize(skill), 'B')
+if bad:
+    print('UWAGA — do usunięcia (nazwy, cytaty, odnośniki):'); print('\n'.join(bad)); sys.exit(1)
+print('kontrola nazw i cytatów: czysto')
