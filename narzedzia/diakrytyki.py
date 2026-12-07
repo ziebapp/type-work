@@ -151,10 +151,13 @@ def main():
             top = bb[3]
             if base in 'ij': top = max(bbox(c)[3] for c in G('ı')) if G('ı') else bb[1] + 0.72 * (bb[3] - bb[1])
             if ch in VERT_CARON:
-                mk = [c for c in cc if bbox(c)[2] > bb[2] + dx - 0.25 * bw and bbox(c)[1] > bb[1] + 0.45 * (bb[3] - bb[1]) and area(c) < 0.5 * area(big)]
-                mk = [c for c in mk if not any(abs(bbox(c)[0] - dx - bbox(o)[0]) < 2 and abs(bbox(c)[3] - bbox(o)[3]) < 2 for o in cb)]
+                # kontury znaku, których nie ma w literze podstawowej, leżące w górnej połowie
+                def same(c, o):
+                    a_, b_ = bbox(c), bbox(o)
+                    return abs(a_[0] - dx - b_[0]) < 3 and abs(a_[1] - b_[1]) < 3 and abs(a_[2] - dx - b_[2]) < 3 and abs(a_[3] - b_[3]) < 3
+                mk = [c for c in cc if not any(same(c, o) for o in cb) and bbox(c)[1] > bb[1] + 0.45 * (bb[3] - bb[1]) and area(c) < 0.5 * area(big)]
                 if not mk:
-                    note(ch, 'nie znaleziono karonu jako osobnego konturu — obejrzyj znak'); continue
+                    note(ch, 'nie znaleziono karonu: brak osobnego konturu poza literą podstawową (znak bez akcentu albo akcent zlany z literą) — obejrzyj'); continue
                 mb = bbox([p for c in mk for p in c]); w, h = mb[2] - mb[0], mb[3] - mb[1]
                 above_center = abs((mb[0] + mb[2]) / 2 - cx) < 0.2 * bw and mb[1] > top - 5
                 rows.append((ch, 'karon pionowy', 'szer. %.0f wys. %.0f' % (w * k, h * k)))
