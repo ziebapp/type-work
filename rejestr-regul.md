@@ -6,6 +6,7 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-07 | Diakrytykę projektuje się i sprawdza językami: kierunek, kąt i położenie każdego znaku, forma przyłączona albo osobna według języka, pomiar skryptem i ogląd w słowach | `diakrytyka.md`, `SKILL.md` kontrole | Wymaganie: instrukcja ma weryfikować kształty, kierunek, ułożenie i proporcje znaków diakrytycznych naturalne w danym języku |
 | 2026-12-07 | Krzywa, której oba końce przesunęły się o ten sam wektor, zachowuje rysunek odmiany wyjściowej; krzywa z uchwytem zwiniętym do zera dostaje ten rysunek przeniesiony na nowe końce | `odmiana-z-konturu.md` 11 | Zewnętrzny łuk kolana w dwójce wyglądał na złamany: uchwyt przy pionie skrócił się o jedną piątą |
 | 2026-12-07 | Po znalezieniu błędu w jednym znaku przeszukaj cały zestaw pod kątem tego samego objawu | `SKILL.md` kontrole, `odmiana-z-konturu.md` 11 | Ten sam rodzaj błędu (łuk złamany) został wskazany dwa razy z rzędu w kolejnych znakach |
 | 2026-12-07 | Grubość w złączu mierz w poprzek kreski, nie do najbliższego punktu; po dopasowaniu krzywej sprawdź długości uchwytów | `odmiana-z-konturu.md` 6 | Zewnętrzny łuk nogi R łamał się przy pionie: odsunięty brzeg startował 8 j. w głębi kreski |

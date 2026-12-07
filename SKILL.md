@@ -22,6 +22,7 @@ Czytaj plik przed wejściem w dany etap, nie wszystkie naraz.
 | Plik | Kiedy czytać |
 |---|---|
 | `geometria-liter.md` | Rysowanie i poprawianie znaków: rodzaje pisma, proporcje, korekty optyczne, grupy liter, cyfry, polskie znaki, kontur, odtwarzanie wzoru, równowaga S |
+| `diakrytyka.md` | Znaki z akcentami: kształt, kierunek i położenie każdego znaku, formy wymagane przez język, weryfikacja skryptem `narzedzia/diakrytyki.py` — przy rysowaniu akcentów, przy nowym języku i przed oddaniem fontu |
 | `odsadki-kerning.md` | Odstępy: odsadki, klasy boków, kerning, listy par, ciągi próby |
 | `rodzina-interpolacja.md` | Rodzina: osie, zgodność masterów, pogrubianie, progresja grubości, szerokość, kursywa i pochylenie, rozmiar optyczny, przestrzeń wieloosiowa |
 | `odmiana-z-konturu.md` | Nowa odmiana (cieńsza, grubsza) liczona skryptem z gotowego konturu — w całości, przed pierwszym przeliczeniem |
@@ -55,6 +56,7 @@ Zanim napiszesz, że zestaw jest sprawdzony, uruchom pomiary na **każdym** znak
 5. **Równowaga** znaków dwukondygnacyjnych (S s B 8 3 a g): położenie góry względem dołu wobec wzorców tego samego rodzaju.
 6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany.
 7. **Odstępy:** kolizje par, pary lustrzane, pokrycie listy par.
+8. **Diakrytyka:** kierunek i kąt akcentów, położenie względem litery, znak przyłączony albo osobny zgodnie z językiem, forma karonu przy d t l L, pokrycie znaków dla zadeklarowanych języków — skryptem `narzedzia/diakrytyki.py`, potem ogląd w słowach każdego języka (`diakrytyka.md`, punkt 7).
 
 W raporcie podaj, które pomiary wykonano i z jakim wynikiem; czego nie zmierzono, nazwij wprost. Po znalezieniu błędu w jednym znaku przeszukaj cały zestaw pod kątem tego samego objawu, zanim zgłosisz poprawkę.
 
@@ -66,7 +68,7 @@ Kolejność jest sztywna, bo każdy etap unieważnia następne: zmiana „n” i
 |---|---|---|---|
 | 0. Brief | Karta DNA kroju | Użytkownik zatwierdził kartę; gdy pracujesz bez rozmówcy, przyjmij ją sam i opisz w raporcie | ten plik |
 | 1. Znaki kontrolne | n o H O, potem pozostałe zestawy kontrolne | „nnoonn”, „HHOOHH” przechodzą listę oglądu | `geometria-liter.md` |
-| 2. Rozbudowa | Pozostałe znaki grupami pokrewieństwa | Każda grupa sprawdzona w słowach | `geometria-liter.md` |
+| 2. Rozbudowa | Pozostałe znaki grupami pokrewieństwa, potem znaki z akcentami językami | Każda grupa sprawdzona w słowach; diakrytyka zmierzona i obejrzana w słowach każdego języka | `geometria-liter.md`, `diakrytyka.md` |
 | 3. Odsadki | Lewe i prawe odsadki wszystkich znaków | Równy rytm bez żadnego kerningu | `odsadki-kerning.md` |
 | 4. Kerning | Klasy, pary, wyjątki | Brak kolizji i dziur w ciągach testowych | `odsadki-kerning.md` |
 | 5. Rodzina | Mastery, osie, instancje | Zgodność punktów, brak załamań, instancje obejrzane | `rodzina-interpolacja.md`, `odmiana-z-konturu.md` |
@@ -131,6 +133,7 @@ Wypełnij przed narysowaniem pierwszego znaku i trzymaj jako parametry w kodzie,
 | Kursywa przez samo pochylenie | Pochylenie + korekta łuków + ponowne punkty skrajne; w szeryfowych formy kursywne |
 | Odmiana cienka przez proporcjonalne przeliczenie grubej | Mniejszy kontrast, łuki zewnętrzne przenoszone w całości, złącza liczone od światła — `odmiana-z-konturu.md` |
 | Znak złożony liczony jako osobny kontur | Litera podstawowa + dodany element; kontrola zgodności z literą podstawową |
+| Akcent według kodu znaku, jeden kształt dla wszystkich języków | Forma według języka: przecinek pod literą w rumuńskim i łotewskim, pionowy karon przy ď ť ľ, ogonek otwarty w prawo, cedylla w lewo — `diakrytyka.md` |
 | Kerning przed odsadkami albo z jednej reguły „równy najmniejszy dystans” | Odsadki klasami boków; kerning według pola światła, z limitami i oglądem |
 | Dużo węzłów, brak punktów skrajnych, krzywe z odcinków | Minimalna liczba węzłów, uchwyty poziomo/pionowo w ekstremach |
 | Wskazanie kontroli uznane za szum pomiaru | Obejrzeć znak z węzłami; dopiero potem odrzucić wskazanie |

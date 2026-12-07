@@ -10,6 +10,8 @@ Instrukcja sama się uzupełnia: gdy w pracy pojawia się reguła, której tu ni
 |---|---|
 | `SKILL.md` | Wejście: zasada nadrzędna, pętla pracy, kontrole przed raportem, etapy, karta DNA, typowe błędy, warunki odbioru, uzupełnianie instrukcji |
 | `geometria-liter.md` | Rodzaje pisma, proporcje, korekty optyczne, grupy liter, cyfry, polskie znaki, kontur, odtwarzanie wzoru, równowaga S |
+| `diakrytyka.md` | Znaki diakrytyczne: kształt, kierunek, położenie, formy według języków, weryfikacja |
+| `narzedzia/diakrytyki.py` | Pomiar diakrytyki na gotowym foncie: `python3 narzedzia/diakrytyki.py FONT.otf --jezyki pl,cs` |
 | `odsadki-kerning.md` | Odsadki, klasy boków, kerning, listy par, ciągi próby |
 | `rodzina-interpolacja.md` | Osie, zgodność masterów, pogrubianie, progresja grubości, kursywa, rozmiar optyczny, przestrzeń wieloosiowa |
 | `odmiana-z-konturu.md` | Nowy master liczony skryptem z istniejącej odmiany |

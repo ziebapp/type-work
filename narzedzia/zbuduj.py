@@ -5,7 +5,7 @@
 import os, re, sys, zipfile
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-ORDER = ['SKILL.md', 'geometria-liter.md', 'odsadki-kerning.md', 'rodzina-interpolacja.md', 'odmiana-z-konturu.md',
+ORDER = ['SKILL.md', 'geometria-liter.md', 'diakrytyka.md', 'odsadki-kerning.md', 'rodzina-interpolacja.md', 'odmiana-z-konturu.md',
          'technika-produkcja.md', 'kalibracja.md', 'rejestr-regul.md', 'program-treningowy.md']
 # słowa, które nie powinny się pojawić w instrukcji bez metryki; listę uzupełniaj przy każdym nowym źródle
 BANNED = [r'użytkownik: „', r'https?://']
@@ -35,6 +35,7 @@ skill = os.path.join(ROOT, 'dist', 'type-work.skill')
 with zipfile.ZipFile(skill, 'w', zipfile.ZIP_DEFLATED) as z:
     for name in ORDER:
         z.write(os.path.join(ROOT, name), 'type-work/' + name)
+    z.write(os.path.join(ROOT, 'narzedzia', 'diakrytyki.py'), 'type-work/narzedzia/diakrytyki.py')
 print('zapisano', os.path.relpath(out, ROOT), os.path.getsize(out), 'B;', os.path.relpath(skill, ROOT), os.path.getsize(skill), 'B')
 if bad:
     print('UWAGA — do usunięcia (nazwy, cytaty, odnośniki):'); print('\n'.join(bad)); sys.exit(1)

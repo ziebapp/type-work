@@ -133,6 +133,8 @@ Cyfry i znaki mają szarość minuskuły i nie wybijają się z tekstu. Każdy w
 
 ## 8. Polskie znaki
 
+Pełne reguły diakrytyki — wszystkie znaki, formy wymagane przez poszczególne języki i weryfikacja — są w `diakrytyka.md`. Poniżej skrót dla polszczyzny i najczęstszych akcentów.
+
 - **Kreska (ć ń ó ś ź)** jest bardziej stroma niż akcent ostry w krojach zachodnich i stoi nieco na prawo od osi optycznej znaku. W wersalikach bywa bardziej płaska, żeby zmieścić się w interlinii — nie może jednak wyglądać jak inny znak.
 - **Ogonek (ą ę)** jest częścią litery, nie doklejonym przecinkiem: wychodzi płynnie z kształtu. W „ą” z prawej stopy pnia, w „ę” z dolnego łuku przy jego prawym końcu, w Ą z prawej nogi, w Ę z końca dolnego ramienia. Nie wysuwa się wyraźnie poza prawą krawędź znaku i nie schodzi poniżej wydłużeń dolnych.
 - **Ł ł:** ukośnik przecina pień powyżej połowy wysokości znaku (w „ł” w okolicach górnej części wysokości x, w „Ł” w połowie lub tuż nad nią), jest dłuższy po prawej stronie; jego grubość zbliżona do kreski poziomej. Zmierz położenie w kroju referencyjnym. Wymaga kerningu.

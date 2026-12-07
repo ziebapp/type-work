@@ -51,3 +51,22 @@ Pomiar z obrazu, w procentach szerokości znaku (definicje: `geometria-liter.md`
 ### Zakończenie s ścięte poziomo — te same rodziny
 
 Kąt krawędzi przy ścięciu względem pionu: zewnętrzna 5–12°, wewnętrzna 10–16° w odmianach cienkich i 12–25° w grubych. Różnica obu kątów: 2–7° w cienkich, 5–13° w grubych.
+
+### Diakrytyka — sześć krojów tekstowych (trzy bezszeryfowe, trzy szeryfowe) i jeden szeroki grotesk
+
+Pomiar skryptem `narzedzia/diakrytyki.py`, wartości w skali UPM 1000.
+
+| Miara | Zakres |
+|---|---|
+| Kąt akutu do poziomu | 49–60° w krojach tekstowych; 45° w szerokim grotesku |
+| Akut: szerokość górnego końca do dolnego | 1,2–1,35 bezszeryfowe; 1,8–2,4 szeryfowe |
+| Dolny koniec akutu względem środka litery | od −17% do +5% szerokości litery (zwykle lekko na lewo) |
+| Odstęp akcentu od minuskuły | 45–80 |
+| Kąt podwójnego akutu | równy akutowi albo do 8° bardziej stromy |
+| Ogonek | przyłączony, otwarty w prawo; nasada w 49–67% szerokości „ę” i 62–88% szerokości „ą”; głębokość 190–225 |
+| Cedylla | przyłączona, otwarta w lewo; nasada w 52–75% szerokości litery |
+| Przecinek pod literą | osobny, pod środkiem litery (47–51% szerokości) |
+| Karon pionowy przy „ď” | wyższy niż szerszy (np. 95 × 217, 148 × 253) |
+| Karon nad „D” i „R” | 7–14% szerokości litery na lewo od środka pudełka (oś optyczna, nie błąd) |
+
+Żaden z tych krojów nie ma osobnej, stromszej kreski dla polskiego — wszystkie używają jednego znaku dla akutu i kreski.
