@@ -6,6 +6,10 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-07 | Obcinanie akcentów mierz w każdej odmianie, nie tylko w wyjściowej; akcent dociśnięty do granicy dociskaj ponownie po zmianie grubości | `diakrytyka.md` 7, `odmiana-z-konturu.md` 10 | Kółko i akut poprawione w odmianie wyjściowej do granicy 950 w odmianie grubej wyszły na 959 i 971 |
+| 2026-12-07 | Akcent obcinany w kroju będącym w użyciu poprawia się w znaku (spłaszczenie od dolnej krawędzi, akcent wersalikowy nad wydłużeniem), nie metrykami | `diakrytyka.md` 7 | Podniesienie obszaru obcinania zmieniłoby interlinię w istniejących składach |
+| 2026-12-07 | Brakujący karon pionowy bierz z „ď ť” tego samego kroju: rysunek, wysokość, odstęp od pnia i przyrost pola | `diakrytyka.md` 7 | „Ľ” bez znaku i „ľ” z daszkiem nad literą |
+| 2026-12-07 | Błąd w konturach wyjściowych poprawiaj w warstwie poprawek nakładanej przed budową wszystkich odmian; plik wyjściowy zostaje, różnica tylko w znakach z tabeli | `odmiana-z-konturu.md` 1 | Wady diakrytyki odmiany wyjściowej dziedziczyły wszystkie odmiany |
 | 2026-12-07 | Diakrytykę projektuje się i sprawdza językami: kierunek, kąt i położenie każdego znaku, forma przyłączona albo osobna według języka, pomiar skryptem i ogląd w słowach | `diakrytyka.md`, `SKILL.md` kontrole | Wymaganie: instrukcja ma weryfikować kształty, kierunek, ułożenie i proporcje znaków diakrytycznych naturalne w danym języku |
 | 2026-12-07 | Krzywa, której oba końce przesunęły się o ten sam wektor, zachowuje rysunek odmiany wyjściowej; krzywa z uchwytem zwiniętym do zera dostaje ten rysunek przeniesiony na nowe końce | `odmiana-z-konturu.md` 11 | Zewnętrzny łuk kolana w dwójce wyglądał na złamany: uchwyt przy pionie skrócił się o jedną piątą |
 | 2026-12-07 | Po znalezieniu błędu w jednym znaku przeszukaj cały zestaw pod kątem tego samego objawu | `SKILL.md` kontrole, `odmiana-z-konturu.md` 11 | Ten sam rodzaj błędu (łuk złamany) został wskazany dwa razy z rzędu w kolejnych znakach |

@@ -522,6 +522,16 @@ Bez `--jezyki` skrypt sprawdza wszystkie języki z punktu 5. Mierzy z konturów:
 | ı oraz İ | brak kropki albo kropka tam, gdzie jej nie ma być |
 | Pokrycie | brakujące znaki dla każdego języka |
 
+**Pomiar w całej rodzinie.** Uruchom skrypt na każdym masterze i na pliku wynikowym każdej odmiany, nie tylko na odmianie wyjściowej. Zmiana grubości przesuwa akcenty: w odmianie grubej akcent rośnie w górę, a cedylla i ogonek w dół, więc znak, który w odmianie wyjściowej mieści się w obszarze obcinania co do jednostki, w grubej go przekracza (przykład: kółko nad wersalikiem 950 → 959, akut nad „ĺ” 950 → 971 przy granicy 950). Akcent dociśnięty do granicy dociskaj ponownie po zmianie grubości, w każdej odmianie osobno.
+
+**Naprawa akcentu obcinanego.** W kroju, który jest już w użyciu, popraw znak, nie metryki: podniesienie obszaru obcinania zmienia interlinię w istniejących składach, więc jest osobną decyzją projektanta. Sposoby, od najmniej widocznego:
+
+1. Spłaszcz akcent w pionie od jego dolnej krawędzi — odstęp od litery i oś zostają, góra trafia w granicę. Wystarcza przy nadmiarze do kilkunastu procent wysokości akcentu (kółko, kropka, diereza nad wersalikiem).
+2. Nad literą z wydłużeniem („ĺ”) użyj akcentu wersalikowego (płaskiego) zamiast minuskułowego, z górą na granicy.
+3. Dopiero gdy akcent po spłaszczeniu przestaje być czytelny — zaproponuj zmianę metryk i pokaż skutek dla interlinii.
+
+**Dodanie brakującego karonu pionowego.** Jeśli krój ma już „ď” albo „ť”, weź z nich rysunek, wysokość i odstęp znaku od pnia; szerokość pola „ľ” = pole „l” + tyle, o ile „ď” jest szersze od „d”. W „Ľ” znak stoi w świetle nad poziomą kreską, w tym samym odstępie od pnia, a pole zostaje jak w „L”. Po zbudowaniu odmian zmierz odstęp znaku od pnia w każdej: ma być taki sam jak w „ď ť” tej odmiany.
+
 Uwaga skryptu to wskazanie do obejrzenia: znak obejrzyj w powiększeniu i w słowie, zanim uznasz wynik. Skrypt nie ocenia urody połączenia ogonka z literą, kształtu tyldy ani przekreśleń — te sprawdzasz okiem według punktów 2–4.
 
 **Ogląd w słowach** — po jednym wierszu na język, w rozmiarze tekstowym i przy ciasnej interlinii:
@@ -993,6 +1003,8 @@ Kolejność:
 4. Akcenty, kropki, symbole.
 5. Kontrole pomiarowe na każdym znaku (punkt 13), ogląd w dużej wspólnej skali, dopiero potem raport.
 
+**Błąd w odmianie wyjściowej.** Wadę znalezioną w konturach wyjściowych (brak akcentu, zła forma znaku, element poza metrykami) popraw w osobnej warstwie poprawek: tabeli „znak → nowy kontur, nowa szerokość pola”, nakładanej na kontury wyjściowe przed budową wszystkich odmian. Plik wyjściowy zostaje nietknięty, poprawka trafia do każdej odmiany naraz, a porównanie przed/po ma wykazać zmianę wyłącznie w znakach z tabeli — w każdej odmianie. Poprawioną odmianę wyjściową oddaj jako kopię pliku z podmienionymi tylko tymi znakami i sprawdź, że pozostałe kontury, szerokości i tabele są identyczne. Poprawki tego rodzaju wymagają zgody projektanta — to zmiana w wydanym rysunku.
+
 Po każdej zmianie reguły przebuduj **obie** skrajne odmiany i porównaj z poprzednim wynikiem: poprawka dla cienkiej potrafi zepsuć grubą. Odmiana już zaakceptowana ma po zmianie reguł zostać identyczna co do punktu; jeśli się zmieniła, pokaż różnicę przed/po.
 
 ## 2. Mapa pochodzenia znaków
@@ -1088,6 +1100,7 @@ Wspólna zasada: litera jest punkt w punkt literą podstawową (segmenty wspóln
 
 - Strefy wyrównania litery nie dotyczą akcentów: górna krawędź tyldy nad małą literą trafia w wysokość wersalika i akcent spłaszcza się od dołu.
 - Akut, grawis, podwójny akut i przecinek pod literą to równoległoboki — kreska biegnie po skosie, poziome boki są jej ścięciami. Zostaje wysokość i oś, szerokość skaluje się jak kreska, jednym mnożnikiem dla obu ścięć (klin zachowuje zbieżność). Pomiar ogólny bierze wysokość akcentu za grubość kreski i skraca akcent zamiast go pocieniać.
+- Akcent, który w odmianie wyjściowej sięga granicy obszaru obcinania, sprawdź po zmianie grubości: w odmianie grubej rośnie w górę i granicę przekracza. Spłaszcz go wtedy w pionie od dolnej krawędzi tak, żeby góra wróciła na granicę (zasady: `diakrytyka.md` 7).
 - Kropki skaluj wokół środka, nie przesuwaj brzegów (offset niszczy mały zaokrąglony kształt).
 - Kropki interpunkcji zmniejszaj od linii, na której stoją: kropka, wykrzyknik, pytajnik i dolna kropka dwukropka trzymają dół; odwrócony wykrzyknik i pytajnik oraz górna kropka dwukropka i średnika — górę. Skalowane wokół środka wiszą nad linią bazową (przykład: 43 j.).
 - Znaki w kółku, znaki alternatywne o nietypowej konstrukcji i najciaśniejsze znaki wielopoziomowe wymagają oka projektanta — oznacz je w raporcie.
@@ -1316,6 +1329,10 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-07 | Obcinanie akcentów mierz w każdej odmianie, nie tylko w wyjściowej; akcent dociśnięty do granicy dociskaj ponownie po zmianie grubości | `diakrytyka.md` 7, `odmiana-z-konturu.md` 10 | Kółko i akut poprawione w odmianie wyjściowej do granicy 950 w odmianie grubej wyszły na 959 i 971 |
+| 2026-12-07 | Akcent obcinany w kroju będącym w użyciu poprawia się w znaku (spłaszczenie od dolnej krawędzi, akcent wersalikowy nad wydłużeniem), nie metrykami | `diakrytyka.md` 7 | Podniesienie obszaru obcinania zmieniłoby interlinię w istniejących składach |
+| 2026-12-07 | Brakujący karon pionowy bierz z „ď ť” tego samego kroju: rysunek, wysokość, odstęp od pnia i przyrost pola | `diakrytyka.md` 7 | „Ľ” bez znaku i „ľ” z daszkiem nad literą |
+| 2026-12-07 | Błąd w konturach wyjściowych poprawiaj w warstwie poprawek nakładanej przed budową wszystkich odmian; plik wyjściowy zostaje, różnica tylko w znakach z tabeli | `odmiana-z-konturu.md` 1 | Wady diakrytyki odmiany wyjściowej dziedziczyły wszystkie odmiany |
 | 2026-12-07 | Diakrytykę projektuje się i sprawdza językami: kierunek, kąt i położenie każdego znaku, forma przyłączona albo osobna według języka, pomiar skryptem i ogląd w słowach | `diakrytyka.md`, `SKILL.md` kontrole | Wymaganie: instrukcja ma weryfikować kształty, kierunek, ułożenie i proporcje znaków diakrytycznych naturalne w danym języku |
 | 2026-12-07 | Krzywa, której oba końce przesunęły się o ten sam wektor, zachowuje rysunek odmiany wyjściowej; krzywa z uchwytem zwiniętym do zera dostaje ten rysunek przeniesiony na nowe końce | `odmiana-z-konturu.md` 11 | Zewnętrzny łuk kolana w dwójce wyglądał na złamany: uchwyt przy pionie skrócił się o jedną piątą |
 | 2026-12-07 | Po znalezieniu błędu w jednym znaku przeszukaj cały zestaw pod kątem tego samego objawu | `SKILL.md` kontrole, `odmiana-z-konturu.md` 11 | Ten sam rodzaj błędu (łuk złamany) został wskazany dwa razy z rzędu w kolejnych znakach |

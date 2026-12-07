@@ -32,6 +32,8 @@ Kolejność:
 4. Akcenty, kropki, symbole.
 5. Kontrole pomiarowe na każdym znaku (punkt 13), ogląd w dużej wspólnej skali, dopiero potem raport.
 
+**Błąd w odmianie wyjściowej.** Wadę znalezioną w konturach wyjściowych (brak akcentu, zła forma znaku, element poza metrykami) popraw w osobnej warstwie poprawek: tabeli „znak → nowy kontur, nowa szerokość pola”, nakładanej na kontury wyjściowe przed budową wszystkich odmian. Plik wyjściowy zostaje nietknięty, poprawka trafia do każdej odmiany naraz, a porównanie przed/po ma wykazać zmianę wyłącznie w znakach z tabeli — w każdej odmianie. Poprawioną odmianę wyjściową oddaj jako kopię pliku z podmienionymi tylko tymi znakami i sprawdź, że pozostałe kontury, szerokości i tabele są identyczne. Poprawki tego rodzaju wymagają zgody projektanta — to zmiana w wydanym rysunku.
+
 Po każdej zmianie reguły przebuduj **obie** skrajne odmiany i porównaj z poprzednim wynikiem: poprawka dla cienkiej potrafi zepsuć grubą. Odmiana już zaakceptowana ma po zmianie reguł zostać identyczna co do punktu; jeśli się zmieniła, pokaż różnicę przed/po.
 
 ## 2. Mapa pochodzenia znaków
@@ -127,6 +129,7 @@ Wspólna zasada: litera jest punkt w punkt literą podstawową (segmenty wspóln
 
 - Strefy wyrównania litery nie dotyczą akcentów: górna krawędź tyldy nad małą literą trafia w wysokość wersalika i akcent spłaszcza się od dołu.
 - Akut, grawis, podwójny akut i przecinek pod literą to równoległoboki — kreska biegnie po skosie, poziome boki są jej ścięciami. Zostaje wysokość i oś, szerokość skaluje się jak kreska, jednym mnożnikiem dla obu ścięć (klin zachowuje zbieżność). Pomiar ogólny bierze wysokość akcentu za grubość kreski i skraca akcent zamiast go pocieniać.
+- Akcent, który w odmianie wyjściowej sięga granicy obszaru obcinania, sprawdź po zmianie grubości: w odmianie grubej rośnie w górę i granicę przekracza. Spłaszcz go wtedy w pionie od dolnej krawędzi tak, żeby góra wróciła na granicę (zasady: `diakrytyka.md` 7).
 - Kropki skaluj wokół środka, nie przesuwaj brzegów (offset niszczy mały zaokrąglony kształt).
 - Kropki interpunkcji zmniejszaj od linii, na której stoją: kropka, wykrzyknik, pytajnik i dolna kropka dwukropka trzymają dół; odwrócony wykrzyknik i pytajnik oraz górna kropka dwukropka i średnika — górę. Skalowane wokół środka wiszą nad linią bazową (przykład: 43 j.).
 - Znaki w kółku, znaki alternatywne o nietypowej konstrukcji i najciaśniejsze znaki wielopoziomowe wymagają oka projektanta — oznacz je w raporcie.

@@ -128,6 +128,16 @@ Bez `--jezyki` skrypt sprawdza wszystkie języki z punktu 5. Mierzy z konturów:
 | ı oraz İ | brak kropki albo kropka tam, gdzie jej nie ma być |
 | Pokrycie | brakujące znaki dla każdego języka |
 
+**Pomiar w całej rodzinie.** Uruchom skrypt na każdym masterze i na pliku wynikowym każdej odmiany, nie tylko na odmianie wyjściowej. Zmiana grubości przesuwa akcenty: w odmianie grubej akcent rośnie w górę, a cedylla i ogonek w dół, więc znak, który w odmianie wyjściowej mieści się w obszarze obcinania co do jednostki, w grubej go przekracza (przykład: kółko nad wersalikiem 950 → 959, akut nad „ĺ” 950 → 971 przy granicy 950). Akcent dociśnięty do granicy dociskaj ponownie po zmianie grubości, w każdej odmianie osobno.
+
+**Naprawa akcentu obcinanego.** W kroju, który jest już w użyciu, popraw znak, nie metryki: podniesienie obszaru obcinania zmienia interlinię w istniejących składach, więc jest osobną decyzją projektanta. Sposoby, od najmniej widocznego:
+
+1. Spłaszcz akcent w pionie od jego dolnej krawędzi — odstęp od litery i oś zostają, góra trafia w granicę. Wystarcza przy nadmiarze do kilkunastu procent wysokości akcentu (kółko, kropka, diereza nad wersalikiem).
+2. Nad literą z wydłużeniem („ĺ”) użyj akcentu wersalikowego (płaskiego) zamiast minuskułowego, z górą na granicy.
+3. Dopiero gdy akcent po spłaszczeniu przestaje być czytelny — zaproponuj zmianę metryk i pokaż skutek dla interlinii.
+
+**Dodanie brakującego karonu pionowego.** Jeśli krój ma już „ď” albo „ť”, weź z nich rysunek, wysokość i odstęp znaku od pnia; szerokość pola „ľ” = pole „l” + tyle, o ile „ď” jest szersze od „d”. W „Ľ” znak stoi w świetle nad poziomą kreską, w tym samym odstępie od pnia, a pole zostaje jak w „L”. Po zbudowaniu odmian zmierz odstęp znaku od pnia w każdej: ma być taki sam jak w „ď ť” tej odmiany.
+
 Uwaga skryptu to wskazanie do obejrzenia: znak obejrzyj w powiększeniu i w słowie, zanim uznasz wynik. Skrypt nie ocenia urody połączenia ogonka z literą, kształtu tyldy ani przekreśleń — te sprawdzasz okiem według punktów 2–4.
 
 **Ogląd w słowach** — po jednym wierszu na język, w rozmiarze tekstowym i przy ciasnej interlinii:
