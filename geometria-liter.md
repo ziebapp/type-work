@@ -195,6 +195,8 @@ Wartości z pomiaru trzech rodzin grotesków, od najcieńszej odmiany do grubej:
 
 Gdy cofnięcie z lewej jest bliskie zera przy normalnym cofnięciu z prawej (np. 0,4% i 3,8%), litera ucieka górą w lewo. Poprawka: cofnij lewy bok górnego brzuszka — węzły boku razem z uchwytami, zanikająco do osi znaku i do połowy wysokości — a dołu nie ruszaj. Przesuwanie samej dolnej końcówki do środka pogarsza sprawę: góra zaczyna wystawać jeszcze mocniej.
 
+Przesuwasz cały bok brzuszka, nie sam obrys: węzeł zewnętrzny i węzeł brzegu światła na tej samej wysokości dostają to samo przesunięcie, a zanik do osi znaku zaczyna się dopiero za brzegiem światła. W cienkiej odmianie oba węzły leżą blisko siebie i wychodzi to samo; w grubej kreska zajmuje dużą część drogi do osi i przy zaniku liczonym od zewnętrznego skraju brzeg światła dostaje mniej — bok chudnie (przykład: o 10 j. przy kresce 250). Po korekcie porównaj przesunięcia obu węzłów w każdej odmianie.
+
 Wdrożenie w rodzinie: poprawkę zapisz jako regułę z wartością docelową (np. cofnięcie z lewej 3,6% szerokości), nie jako przesunięcie o stałą liczbę jednostek — reguła sama wylicza przesunięcie dla każdego znaku i odmiany (przykład: przy tym samym celu „s” 28 j., „S” 10 j.) i nie robi nic tam, gdzie cel jest już spełniony. Po wdrożeniu zmierz jeszcze raz z obrazu pliku wynikowego i podaj projektantowi, które odmiany rodziny mają nadal starą równowagę: odmiana wyjściowa jest jego rysunkiem i zmienia się ją tylko za zgodą.
 
 Ogólniej: uwagę o położeniu jednego elementu w znaku dwukondygnacyjnym (S s B 8 3 a g) najpierw sprawdź pomiarem równowagi całego znaku. Jeśli da się ją odczytać na dwa sposoby, pokaż oba warianty obok siebie, zanim zmienisz kontur.

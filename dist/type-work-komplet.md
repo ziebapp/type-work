@@ -386,6 +386,8 @@ Wartości z pomiaru trzech rodzin grotesków, od najcieńszej odmiany do grubej:
 
 Gdy cofnięcie z lewej jest bliskie zera przy normalnym cofnięciu z prawej (np. 0,4% i 3,8%), litera ucieka górą w lewo. Poprawka: cofnij lewy bok górnego brzuszka — węzły boku razem z uchwytami, zanikająco do osi znaku i do połowy wysokości — a dołu nie ruszaj. Przesuwanie samej dolnej końcówki do środka pogarsza sprawę: góra zaczyna wystawać jeszcze mocniej.
 
+Przesuwasz cały bok brzuszka, nie sam obrys: węzeł zewnętrzny i węzeł brzegu światła na tej samej wysokości dostają to samo przesunięcie, a zanik do osi znaku zaczyna się dopiero za brzegiem światła. W cienkiej odmianie oba węzły leżą blisko siebie i wychodzi to samo; w grubej kreska zajmuje dużą część drogi do osi i przy zaniku liczonym od zewnętrznego skraju brzeg światła dostaje mniej — bok chudnie (przykład: o 10 j. przy kresce 250). Po korekcie porównaj przesunięcia obu węzłów w każdej odmianie.
+
 Wdrożenie w rodzinie: poprawkę zapisz jako regułę z wartością docelową (np. cofnięcie z lewej 3,6% szerokości), nie jako przesunięcie o stałą liczbę jednostek — reguła sama wylicza przesunięcie dla każdego znaku i odmiany (przykład: przy tym samym celu „s” 28 j., „S” 10 j.) i nie robi nic tam, gdzie cel jest już spełniony. Po wdrożeniu zmierz jeszcze raz z obrazu pliku wynikowego i podaj projektantowi, które odmiany rodziny mają nadal starą równowagę: odmiana wyjściowa jest jego rysunkiem i zmienia się ją tylko za zgodą.
 
 Ogólniej: uwagę o położeniu jednego elementu w znaku dwukondygnacyjnym (S s B 8 3 a g) najpierw sprawdź pomiarem równowagi całego znaku. Jeśli da się ją odczytać na dwa sposoby, pokaż oba warianty obok siebie, zanim zmienisz kontur.
@@ -1333,6 +1335,7 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-08 | Przy cofaniu boku brzuszka brzeg zewnętrzny i brzeg światła przesuwają się o tyle samo; zanik zaczyna się za brzegiem światła | `geometria-liter.md` 12 | W grubych odmianach brzeg światła dostał mniejsze przesunięcie i bok brzuszka schudł o 5–10 j. |
 | 2026-12-08 | Korektę równowagi wdrażaj jako regułę z wartością docelową, nie stałym przesunięciem; po wdrożeniu zmierz z obrazu i wskaż odmiany ze starą równowagą | `geometria-liter.md` 12 | Wybrany wariant korekty S i s wymagał innego przesunięcia w każdej literze |
 | 2026-12-08 | Poprawkę gotowej litery nakładaj na wszystkie znaki z tą literą, licząc ją raz z litery podstawowej; znak budowany z gotowego znaku podstawowego ma ją już nałożoną | `odmiana-z-konturu.md` 9 | Znaki z cedyllą dostały korektę dwa razy — wykryła to kontrola znaków złożonych |
 | 2026-12-07 | Obcinanie akcentów mierz w każdej odmianie, nie tylko w wyjściowej; akcent dociśnięty do granicy dociskaj ponownie po zmianie grubości | `diakrytyka.md` 7, `odmiana-z-konturu.md` 10 | Kółko i akut poprawione w odmianie wyjściowej do granicy 950 w odmianie grubej wyszły na 959 i 971 |

@@ -6,6 +6,7 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-08 | Przy cofaniu boku brzuszka brzeg zewnętrzny i brzeg światła przesuwają się o tyle samo; zanik zaczyna się za brzegiem światła | `geometria-liter.md` 12 | W grubych odmianach brzeg światła dostał mniejsze przesunięcie i bok brzuszka schudł o 5–10 j. |
 | 2026-12-08 | Korektę równowagi wdrażaj jako regułę z wartością docelową, nie stałym przesunięciem; po wdrożeniu zmierz z obrazu i wskaż odmiany ze starą równowagą | `geometria-liter.md` 12 | Wybrany wariant korekty S i s wymagał innego przesunięcia w każdej literze |
 | 2026-12-08 | Poprawkę gotowej litery nakładaj na wszystkie znaki z tą literą, licząc ją raz z litery podstawowej; znak budowany z gotowego znaku podstawowego ma ją już nałożoną | `odmiana-z-konturu.md` 9 | Znaki z cedyllą dostały korektę dwa razy — wykryła to kontrola znaków złożonych |
 | 2026-12-07 | Obcinanie akcentów mierz w każdej odmianie, nie tylko w wyjściowej; akcent dociśnięty do granicy dociskaj ponownie po zmianie grubości | `diakrytyka.md` 7, `odmiana-z-konturu.md` 10 | Kółko i akut poprawione w odmianie wyjściowej do granicy 950 w odmianie grubej wyszły na 959 i 971 |
