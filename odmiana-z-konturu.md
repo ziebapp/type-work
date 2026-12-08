@@ -114,6 +114,8 @@ Dlaczego: znak liczony jako osobny kontur rozjeżdża się z literą. Promienie 
 
 Wspólna zasada: litera jest punkt w punkt literą podstawową (segmenty wspólne bierzesz z jej gotowej odmiany, fragmenty łuku przy styku wycinasz z jej krzywej), a dodany element kończy się na jej konturze.
 
+Poprawkę nakładaną na gotową literę (np. korektę równowagi) nałóż na każdy znak, który tę literę zawiera — z akcentem, z cedyllą, w ligaturze — licząc przesunięcie raz, z litery podstawowej. Znak, który bierze literę z gotowego znaku podstawowego, ma ją już po poprawce: nałożona drugi raz przesuwa kontur podwójnie. Kontrola znaków złożonych (punkt 13) wykrywa oba błędy — brak poprawki w znaku pochodnym i podwójne nałożenie — dlatego uruchamiaj ją po każdej takiej zmianie.
+
 **Ogonek.**
 
 1. Nasada na konturze litery. Przy pniu i skosie węzeł idzie z krawędzią na tej samej wysokości. Na płaskim spodzie (ę, Ę, Ų) szerokość nasady idzie za grubością szyjki, nie za pniem, bo szyjka biegnie skosem.

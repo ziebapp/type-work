@@ -386,6 +386,8 @@ Wartości z pomiaru trzech rodzin grotesków, od najcieńszej odmiany do grubej:
 
 Gdy cofnięcie z lewej jest bliskie zera przy normalnym cofnięciu z prawej (np. 0,4% i 3,8%), litera ucieka górą w lewo. Poprawka: cofnij lewy bok górnego brzuszka — węzły boku razem z uchwytami, zanikająco do osi znaku i do połowy wysokości — a dołu nie ruszaj. Przesuwanie samej dolnej końcówki do środka pogarsza sprawę: góra zaczyna wystawać jeszcze mocniej.
 
+Wdrożenie w rodzinie: poprawkę zapisz jako regułę z wartością docelową (np. cofnięcie z lewej 3,6% szerokości), nie jako przesunięcie o stałą liczbę jednostek — reguła sama wylicza przesunięcie dla każdego znaku i odmiany (przykład: przy tym samym celu „s” 28 j., „S” 10 j.) i nie robi nic tam, gdzie cel jest już spełniony. Po wdrożeniu zmierz jeszcze raz z obrazu pliku wynikowego i podaj projektantowi, które odmiany rodziny mają nadal starą równowagę: odmiana wyjściowa jest jego rysunkiem i zmienia się ją tylko za zgodą.
+
 Ogólniej: uwagę o położeniu jednego elementu w znaku dwukondygnacyjnym (S s B 8 3 a g) najpierw sprawdź pomiarem równowagi całego znaku. Jeśli da się ją odczytać na dwa sposoby, pokaż oba warianty obok siebie, zanim zmienisz kontur.
 
 ---
@@ -1085,6 +1087,8 @@ Dlaczego: znak liczony jako osobny kontur rozjeżdża się z literą. Promienie 
 
 Wspólna zasada: litera jest punkt w punkt literą podstawową (segmenty wspólne bierzesz z jej gotowej odmiany, fragmenty łuku przy styku wycinasz z jej krzywej), a dodany element kończy się na jej konturze.
 
+Poprawkę nakładaną na gotową literę (np. korektę równowagi) nałóż na każdy znak, który tę literę zawiera — z akcentem, z cedyllą, w ligaturze — licząc przesunięcie raz, z litery podstawowej. Znak, który bierze literę z gotowego znaku podstawowego, ma ją już po poprawce: nałożona drugi raz przesuwa kontur podwójnie. Kontrola znaków złożonych (punkt 13) wykrywa oba błędy — brak poprawki w znaku pochodnym i podwójne nałożenie — dlatego uruchamiaj ją po każdej takiej zmianie.
+
 **Ogonek.**
 
 1. Nasada na konturze litery. Przy pniu i skosie węzeł idzie z krawędzią na tej samej wysokości. Na płaskim spodzie (ę, Ę, Ų) szerokość nasady idzie za grubością szyjki, nie za pniem, bo szyjka biegnie skosem.
@@ -1329,6 +1333,8 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-08 | Korektę równowagi wdrażaj jako regułę z wartością docelową, nie stałym przesunięciem; po wdrożeniu zmierz z obrazu i wskaż odmiany ze starą równowagą | `geometria-liter.md` 12 | Wybrany wariant korekty S i s wymagał innego przesunięcia w każdej literze |
+| 2026-12-08 | Poprawkę gotowej litery nakładaj na wszystkie znaki z tą literą, licząc ją raz z litery podstawowej; znak budowany z gotowego znaku podstawowego ma ją już nałożoną | `odmiana-z-konturu.md` 9 | Znaki z cedyllą dostały korektę dwa razy — wykryła to kontrola znaków złożonych |
 | 2026-12-07 | Obcinanie akcentów mierz w każdej odmianie, nie tylko w wyjściowej; akcent dociśnięty do granicy dociskaj ponownie po zmianie grubości | `diakrytyka.md` 7, `odmiana-z-konturu.md` 10 | Kółko i akut poprawione w odmianie wyjściowej do granicy 950 w odmianie grubej wyszły na 959 i 971 |
 | 2026-12-07 | Akcent obcinany w kroju będącym w użyciu poprawia się w znaku (spłaszczenie od dolnej krawędzi, akcent wersalikowy nad wydłużeniem), nie metrykami | `diakrytyka.md` 7 | Podniesienie obszaru obcinania zmieniłoby interlinię w istniejących składach |
 | 2026-12-07 | Brakujący karon pionowy bierz z „ď ť” tego samego kroju: rysunek, wysokość, odstęp od pnia i przyrost pola | `diakrytyka.md` 7 | „Ľ” bez znaku i „ľ” z daszkiem nad literą |

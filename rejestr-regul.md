@@ -6,6 +6,8 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-08 | Korektę równowagi wdrażaj jako regułę z wartością docelową, nie stałym przesunięciem; po wdrożeniu zmierz z obrazu i wskaż odmiany ze starą równowagą | `geometria-liter.md` 12 | Wybrany wariant korekty S i s wymagał innego przesunięcia w każdej literze |
+| 2026-12-08 | Poprawkę gotowej litery nakładaj na wszystkie znaki z tą literą, licząc ją raz z litery podstawowej; znak budowany z gotowego znaku podstawowego ma ją już nałożoną | `odmiana-z-konturu.md` 9 | Znaki z cedyllą dostały korektę dwa razy — wykryła to kontrola znaków złożonych |
 | 2026-12-07 | Obcinanie akcentów mierz w każdej odmianie, nie tylko w wyjściowej; akcent dociśnięty do granicy dociskaj ponownie po zmianie grubości | `diakrytyka.md` 7, `odmiana-z-konturu.md` 10 | Kółko i akut poprawione w odmianie wyjściowej do granicy 950 w odmianie grubej wyszły na 959 i 971 |
 | 2026-12-07 | Akcent obcinany w kroju będącym w użyciu poprawia się w znaku (spłaszczenie od dolnej krawędzi, akcent wersalikowy nad wydłużeniem), nie metrykami | `diakrytyka.md` 7 | Podniesienie obszaru obcinania zmieniłoby interlinię w istniejących składach |
 | 2026-12-07 | Brakujący karon pionowy bierz z „ď ť” tego samego kroju: rysunek, wysokość, odstęp od pnia i przyrost pola | `diakrytyka.md` 7 | „Ľ” bez znaku i „ľ” z daszkiem nad literą |
