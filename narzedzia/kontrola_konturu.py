@@ -133,9 +133,9 @@ def main():
         if 'kierunek' in tests and cs:
             ar = [sarea(c) for c in cs]
             outer = max(range(len(cs)), key=lambda i: abs(ar[i]))
-            want = (-1 if cff else 1)                          # CFF: zewnętrzny przeciwnie do zegara; TrueType: zgodnie
-            if F.tt is not None and ar[outer] * want > 0:
-                res['kierunek'].append((1, L, 'kontur zewnętrzny w kierunku niezgodnym z formatem %s' % ('CFF' if cff else 'TrueType')))
+            ps = cff or F.ufo is not None                     # CFF i UFO: zewnętrzny przeciwnie do zegara; TrueType: zgodnie
+            if ar[outer] * (-1 if ps else 1) > 0:
+                res['kierunek'].append((1, L, 'kontur zewnętrzny w kierunku niezgodnym z konwencją %s' % ('CFF/UFO' if ps else 'TrueType')))
         if ('nakladki' in tests or 'kierunek' in tests) and pathops_ok:
             ov, bad = overlaps_and_direction(cs)
             if 'nakladki' in tests:
