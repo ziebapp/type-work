@@ -234,7 +234,7 @@ def main():
             opens = None if side is None or abs(side) < 0.06 else ('w prawo' if side < 0 else 'w lewo')
             info = '%s, głębokość %.0f, %s' % ('przyłączony' if attached else 'osobny', depth, 'otwarty ' + opens if opens else 'bez wyraźnego otwarcia')
             # położenie styku względem litery: środek górnej krawędzi elementu
-            topband = [p for p in below_pts if p[1] > pb[3] - 0.25 * (pb[3] - pb[1])]
+            topband = [p for p in below_pts if p[1] >= pb[3] - 0.25 * (pb[3] - pb[1])] or below_pts
             rootx = (sum(p[0] for p in topband) / len(topband) - (bb[0] + dx)) / bw * 100
             info += ', nasada %.0f%% szer.' % rootx
             if ch in COMMA_BELOW:
