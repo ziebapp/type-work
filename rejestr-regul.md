@@ -6,6 +6,15 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-14 | Porównaj wersje na pełnym zestawie: zmieniają się tylko znaki ze zlecenia, zmiany `avar`/`fvar`/masterów nazwane osobno | `SKILL.md` kontrole pomiarowe 9 | Poprawka kilku znaków zmieniła po cichu położenie instancji i kształt znaków spoza zlecenia |
+| 2026-12-14 | Ogonek w odmianach grubych: prawy górny punkt nasady na prawej krawędzi nogi, 0 ±1 j., sprawdzony też w instancjach pośrednich | `diakrytyka.md` 3 | Ogonek wystawał w bok od nogi w odmianie najgrubszej, a w instancjach pośrednich rozjeżdżał się o 10–35 j. |
+| 2026-12-14 | Przecinek pod literą ma budowę przecinka interpunkcyjnego kroju, nie kreski akutu | `diakrytyka.md` 3 | Przecinek pod ș ț ķ narysowany jako krótka kreska skośna |
+| 2026-12-14 | Odstęp akcentu od litery nie rośnie z grubością; akcent pogrubiany w górę i na boki | `diakrytyka.md` 1 | Akcenty w odmianie najgrubszej odsunięte od litery dalej niż w najcieńszej |
+| 2026-12-14 | Znak dopasowany do węższej proporcji nie jest skalowany w poziomie; grubość odtwarzana przesunięciem brzegów, test promieniowy wobec znaku pokrewnego ±3% | `rodzina-interpolacja.md` 8 | Cyfra zwężona skalowaniem miała boki łuku cieńsze od dołu i wyglądała na nierówną optycznie |
+| 2026-12-14 | Korekta grubości przesuwa prostą równolegle; pion i poziom nie mogą stać się skosem | `odmiana-z-konturu.md` 8 | Po korekcie koloru piony i poziomy kilku znaków przechyliły się o 0,5–6° |
+| 2026-12-14 | Krawędź przechodząca przez linię strefy biegnie bez uskoku większego niż 3 j. | `geometria-liter.md` 9 | Schodki na pniach przy wysokości x po dopasowaniu wysokości |
+| 2026-12-14 | Po kerningu automatycznym stała lista par klasycznych; zero w niej to błąd | `odsadki-kerning.md` 11 | Kerning liczony metodą pola zostawił zera w P. T. Y. i Wa |
+| 2026-12-14 | Font zmienny: metryki pionowe sprawdzane we wszystkich narożnikach osi, `STAT` z wartościami, `gasp` obecny | `technika-produkcja.md` 8 | Akcenty wersalików w odmianie najgrubszej przekraczały metryki; brak wartości `STAT` i tabeli `gasp` |
 | 2026-12-14 | Każdą parę liter podstawowych porównaj z tą samą parą ze znakiem z akcentem; zero przy niezerowej parze podstawowej to znak poza klasą | `odsadki-kerning.md` 7 i 11 | W kroju z gęstym kerningiem około 200 par z polskimi akcentami miało 0 zamiast −80 do −160 (To/Tó, AV/ĄV, cł/ćł) |
 | 2026-12-14 | Kerning przeniesiony do odmiany grubszej porównaj z wyjściową: znaki rosną na zewnątrz i pary się zacieśniają | `odmiana-z-konturu.md` 12 | W odmianie najgrubszej z kerningiem odmiany wyjściowej kilkaset par było ciaśniejszych o 25–30 j. |
 | 2026-12-14 | Znaki z tą samą kreską (= ÷ ≤ ≥ ± −) dostają w odmianie ten sam przyrost grubości poziomej | `odmiana-z-konturu.md` 3 | W odmianie najgrubszej poprzeczki ÷ i ≤ zostały prawie w grubości wyjściowej, a = przybrało |

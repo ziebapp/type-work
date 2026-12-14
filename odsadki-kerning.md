@@ -137,6 +137,7 @@ Skrypt: `narzedzia/odstepy.py FONT [--wzorzec F]` — kolizje, pary ciaśniejsze
 - **Kolizje:** dla wszystkich par z kerningiem i dla par z listy kolizji policz najmniejszą odległość konturów — zero lub ujemna to błąd.
 - **Symetria:** pary lustrzane mają zgodne wartości.
 - **Pokrycie:** każda para z listy w punkcie 8 została obejrzana (ma wartość albo świadome zero).
+- **Pary klasyczne po kerningu automatycznym:** po każdym przeliczeniu kerningu (metodą pola, z narzędzia, z klas) sprawdź stałą listę: `P. P, T. T, V. Y. W. F.` `AV AW AY AT VA WA YA LT LY` `Wa Wo Va Vo Ya Yo Ta To Te Fo Fa Pa Po`. Zero w tej grupie to błąd, nie świadoma decyzja — metoda pola gubi te pary (punkt 10, nawis). Pary podobne mają wartości tego samego rzędu (AV, AW, AY różnią się najwyżej o połowę). Próba w 72 px w najcieńszej i najgrubszej odmianie.
 - **Rozkład:** histogram wartości; pojedyncze skrajne wartości obejrzyj osobno.
 - **Tekst:** akapit polski, akapit angielski, lista nazw własnych, wersaliki, liczby z jednostkami — w rozmiarze tekstowym i tytułowym.
 - **Kerning w pliku wynikowym:** kerning jest częścią eksportowanego fontu, nie ustawieniem programu. Złóż próbę silnikiem tekstowym z funkcją kerningu włączoną i wyłączoną, przy wyłączonym kerningu optycznym aplikacji, i porównaj. Osobno sprawdź parę klasową i jej wyjątek — tak wykrywa się pominięcie wyjątku albo podwójne naliczenie korekty. W foncie zmiennym wartości mają się zmieniać między masterami; statyk dostaje wartości swojej instancji.

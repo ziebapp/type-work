@@ -75,6 +75,7 @@ Kod funkcji generuj z danych (klasy, pary, listy podmian), nie pisz go ręcznie 
 6. Próba wyrenderowana **z plików wynikowych** (nie ze źródeł): OTF, TTF, WOFF2, font zmienny w kilku położeniach osi.
 7. Kontrola kolizji kerningu i załamań w instancjach.
 8. Porównanie statyków z instancjami fontu zmiennego — te same kształty i szerokości.
+   Font zmienny dodatkowo: najwyższy i najniższy punkt wszystkich znaków **we wszystkich narożnikach przestrzeni osi** (nie tylko w masterze domyślnym) mieści się w `usWinAscent`/`usWinDescent` i w `hhea`; tabela `STAT` ma wartości osi dla każdej instancji nazwanej; tabela `gasp` jest obecna. Akcent nad wersalikiem w odmianie najgrubszej i najszerszej przekracza metryki najczęściej.
 9. Pomiar kontrolny: wymiary z karty DNA (pień, kreska pozioma, wysokości, overshoot) i odsadki znaków kontrolnych zmierzone z pliku wynikowego osobnym kodem, innym niż ten, który buduje znaki. Rozjazd z parametrami większy niż 1 jednostka to błąd do wyjaśnienia. Raport podaje osobno, co zbudowano i co sprawdzono pomiarem.
 
 Skrypty z `narzedzia/` pokrywają punkty 4 (`kontrola_konturu.py`, test `ots`), 6 (`proba.py` na pliku wynikowym), 7 (`odstepy.py`, `kontrola_odmiany.py` na instancjach) i 9 (`pomiar.py` — kod niezależny od budującego znaki). Statyk z instancją fontu zmiennego porównasz `kontrola_odmiany.py STATYK.otf INSTANCJA.otf` (instancję zapisz `fonttools varLib.instancer`): różnice poza nakładkami to błąd.

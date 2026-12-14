@@ -32,6 +32,10 @@ Czytaj plik przed wejściem w dany etap, nie wszystkie naraz.
 | `program-treningowy.md` | Ćwiczenia kalibracyjne, na prośbę użytkownika |
 | `narzedzia/` | Skrypty pomiarowe i próby (tabela niżej, „Narzędzia”) — uruchamiaj je zamiast pisać pomiar od nowa |
 
+## Gdzie są pliki
+
+Pełny skill leży w repozytorium GitHub `ziebapp/type-work` (gałąź `main`): wszystkie pliki z mapy wyżej, `narzedzia/` ze skryptami, `dist/type-work-komplet.md` (całość w jednym pliku) i `dist/type-work.skill` (paczka). Jeśli w kontekście masz tylko `SKILL.md`, a zadanie wymaga innego pliku albo skryptu — nie pracuj z pamięci: dołącz repozytorium do sesji tylko do odczytu (w sesji chmurowej Claude Code: dodanie repozytorium `ziebapp/type-work`, potem klon) albo pobierz `dist/type-work-komplet.md`. Skrypty uruchamiaj z klonu: `python3 <klon>/narzedzia/diakrytyki.py FONT --jezyki pl,cs`. Zmiany instrukcji zatwierdzaj w tym repozytorium tylko wtedy, gdy masz do niego prawo zapisu; w innym wypadku podaj blok „Uzupełnienie instrukcji” (niżej, „Pamięć i uzupełnianie instrukcji”).
+
 ## Pętla pracy
 
 Stosuj ją na każdym etapie, także przy drobnej poprawce:
@@ -58,6 +62,7 @@ Zanim napiszesz, że zestaw jest sprawdzony, uruchom pomiary na **każdym** znak
 6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne, skoki krzywizny, przypadkowe skosy — `kontrola_konturu.py`; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany (`kontrola_odmiany.py --tylko uchwyty,zalamania,przegiecia`).
 7. **Odstępy:** kolizje par, pary lustrzane, odsadki znaków symetrycznych, pary ciaśniejsze niż we wzorcu — `odstepy.py`.
 8. **Diakrytyka:** kierunek i kąt akcentów, położenie względem litery, znak przyłączony albo osobny zgodnie z językiem, forma karonu przy d t l L, pokrycie znaków dla zadeklarowanych języków — skryptem `narzedzia/diakrytyki.py`, potem ogląd w słowach każdego języka (`diakrytyka.md`, punkt 7).
+9. **Zakres zmian:** porównaj nową wersję z poprzednią na pełnym zestawie znaków (kontury, szerokości, kerning) — zmieniły się tylko znaki objęte zleceniem. Każda zmiana poza nim jest błędem albo zostaje nazwana w raporcie z uzasadnieniem. Zmiany położenia instancji, mastera, tabel `avar` i `fvar` wymieniasz w raporcie osobno, bo zmieniają wszystkie znaki naraz.
 
 Każde wskazanie skryptu obejrzyj na arkuszu z węzłami (`arkusze.py --wezly --glify …`). Skrypt wskazuje miejsce, nie wydaje wyroku: część wskazań to zamierzone decyzje rysunku, ale tę decyzję podejmujesz po obejrzeniu, nie z góry.
 
