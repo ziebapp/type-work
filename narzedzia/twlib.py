@@ -264,17 +264,39 @@ def label_font(size):
         return ImageFont.load_default()
 
 
-def fill(img, cs, tf, color):
-    """Wypełnienie konturów (parzysto-nieparzyste) w obrazie RGB; tf: punkt fontu -> piksel."""
-    Image, ImageDraw, ImageChops, _, _ = _img()
-    m = Image.new('1', img.size, 0)
-    for c in cs:
-        poly = [tf(p) for p in flatten(c, 24)]
+def _poly_area(poly):
+    """Pole ze znakiem wielokąta (współrzędne pikseli) — kierunek konturu."""
+    s = 0.0
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        s += x0 * y1 - x1 * y0
+    return 0.5 * s
+
+
+def _raster(polys, size, rule='nonzero'):
+    """Maska bool wielokątów. rule='nonzero': liczba nawinięć ≠ 0, jak rasteryzator TrueType i CFF — nakładające się
+    kontury (belka ł na pniu, ogonek na nodze) zostają pełne. rule='evenodd': parzysto-nieparzyste, pokazuje nakładki
+    jako dziury (do wykrywania nakładek, nie do oglądu kształtu)."""
+    Image, ImageDraw, _, _, _ = _img()
+    W, H = size
+    acc = np.zeros((H, W), dtype=np.int16)
+    for poly in polys:
         if len(poly) < 3:
             continue
-        t = Image.new('1', img.size, 0)
+        t = Image.new('1', (W, H), 0)
         ImageDraw.Draw(t).polygon(poly, fill=1)
-        m = ImageChops.logical_xor(m, t)
+        a = np.asarray(t, dtype=bool)
+        if rule == 'evenodd':
+            acc ^= a.astype(np.int16)
+        else:
+            acc += (1 if _poly_area(poly) >= 0 else -1) * a.astype(np.int16)
+    return acc != 0
+
+
+def fill(img, cs, tf, color, rule='nonzero'):
+    """Wypełnienie konturów w obrazie RGB (domyślnie nonzero, patrz _raster); tf: punkt fontu -> piksel."""
+    Image, _, _, _, _ = _img()
+    polys = [[tf(p) for p in flatten(c, 24)] for c in cs]
+    m = Image.fromarray(_raster(polys, img.size, rule).astype(np.uint8) * 255).convert('1')
     img.paste(color, (0, 0), m)
 
 
@@ -299,18 +321,12 @@ def nodes(d, cs, tf, r=3):
             d.rectangle([x - r, y - r, x + r, y + r], fill=(255, 60, 0))
 
 
-def mask(cs, scale, ox, oy, size, ss=2):
-    """Maska 'L' konturów: punkt (0,0) fontu w pikselu (ox, oy), oś y w górę."""
-    Image, ImageDraw, ImageChops, _, _ = _img()
+def mask(cs, scale, ox, oy, size, ss=2, rule='nonzero'):
+    """Maska 'L' konturów: punkt (0,0) fontu w pikselu (ox, oy), oś y w górę; reguła wypełnienia jak w _raster."""
+    Image, _, _, _, _ = _img()
     W, H = size
-    m = Image.new('1', (W * ss, H * ss), 0)
-    for c in cs:
-        poly = [((ox + x * scale) * ss, (oy - y * scale) * ss) for x, y in flatten(c, 24)]
-        if len(poly) < 3:
-            continue
-        t = Image.new('1', m.size, 0)
-        ImageDraw.Draw(t).polygon(poly, fill=1)
-        m = ImageChops.logical_xor(m, t)
+    polys = [[((ox + x * scale) * ss, (oy - y * scale) * ss) for x, y in flatten(c, 24)] for c in cs]
+    m = Image.fromarray(_raster(polys, (W * ss, H * ss), rule).astype(np.uint8) * 255)
     return m.convert('L').resize((W, H), Image.LANCZOS)
 
 

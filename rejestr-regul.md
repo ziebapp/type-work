@@ -6,6 +6,12 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-14 | Kolizją jest też zbliżenie poniżej ok. 0,22 pnia + 8 j., nie tylko nachodzenie konturów; sprawdzane we wszystkich narożnikach osi | `odsadki-kerning.md` 11 | Kontrola „0 styków” przepuściła kilkadziesiąt par oddalonych o 0–2 j. w odmianach skrajnych |
+| 2026-12-14 | Kerning większy niż połowa szerokości węższego znaku pary to błąd automatu | `odsadki-kerning.md` 11 | Automat rozsuwający kolizje dał +577 i +309 j. w parach z „j” |
+| 2026-12-14 | Kąt akcentów skośnych stały w osiach rodziny ±3° | `diakrytyka.md` 1 | Kąt akutu zmieniał się w osi grubości z 53° do 43° |
+| 2026-12-14 | Obcinanie przez metryki sprawdzane też dla znaków bez akcentów (wydłużenia dolne, nawiasy) w odmianie najcieńszej i najgrubszej | `technika-produkcja.md` 3 | p, q i nawiasy wychodziły poniżej obszaru obcinania już w odmianie najcieńszej |
+| 2026-12-14 | Kierunek konturów sprawdzany na każdym znaku w każdym masterze; po pogrubianiu mitrą kontrola pętli w ostrych złączach | `technika-produkcja.md` 2 | Niespójny kierunek konturów w części znaków |
+| 2026-12-14 | Font zmienny badany na narożnikach osi i położeniach pośrednich; `kontrola_odmiany` nie wykrywa wad odmiany wyjściowej; podglądy wypełniane regułą nonzero | `SKILL.md` narzędzia, `narzedzia/twlib.py` | Podgląd parzysto-nieparzysty pokazywał fałszywe dziury w nakładkach TTF; wady wspólne obu odmian uchodziły porównaniu |
 | 2026-12-14 | Porównaj wersje na pełnym zestawie: zmieniają się tylko znaki ze zlecenia, zmiany `avar`/`fvar`/masterów nazwane osobno | `SKILL.md` kontrole pomiarowe 9 | Poprawka kilku znaków zmieniła po cichu położenie instancji i kształt znaków spoza zlecenia |
 | 2026-12-14 | Ogonek w odmianach grubych: prawy górny punkt nasady na prawej krawędzi nogi, 0 ±1 j., sprawdzony też w instancjach pośrednich | `diakrytyka.md` 3 | Ogonek wystawał w bok od nogi w odmianie najgrubszej, a w instancjach pośrednich rozjeżdżał się o 10–35 j. |
 | 2026-12-14 | Przecinek pod literą ma budowę przecinka interpunkcyjnego kroju, nie kreski akutu | `diakrytyka.md` 3 | Przecinek pod ș ț ķ narysowany jako krótka kreska skośna |

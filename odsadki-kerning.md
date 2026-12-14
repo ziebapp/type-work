@@ -134,7 +134,8 @@ Pracuj blokami, od największych dziur. Po każdym bloku próba.
 
 Skrypt: `narzedzia/odstepy.py FONT [--wzorzec F]` — kolizje, pary ciaśniejsze niż we wzorcu, lustra, akcenty w klasach, odsadki znaków symetrycznych.
 
-- **Kolizje:** dla wszystkich par z kerningiem i dla par z listy kolizji policz najmniejszą odległość konturów — zero lub ujemna to błąd.
+- **Kolizje:** dla wszystkich par z kerningiem i dla par z listy kolizji policz najmniejszą odległość konturów — zero lub ujemna to błąd. **Za blisko to też kolizja:** odległość poniżej ok. 0,22 grubości pnia + 8 j. (UPM 1000) czyta się w druku i na ekranie jak styk, choć kontury się nie nakładają. Kontrola, która liczy tylko nachodzenie konturów, przepuszcza pary odległe o 0–2 j. Sprawdzaj we wszystkich narożnikach przestrzeni osi — najwięcej takich par daje odmiana najgrubsza i najwęższa.
+- **Wartości poza skalą:** kerning (dodatni albo ujemny) większy niż połowa szerokości węższego znaku pary to błąd automatu — zwykle rozsuwania kolizji bez limitu (przykład: +577 i +309 j. w parach z „j”), nie korekta optyczna. Test: lista par z |k| > 0,5 × min(szerokość) po każdym przeliczeniu kerningu; każdą obejrzyj.
 - **Symetria:** pary lustrzane mają zgodne wartości.
 - **Pokrycie:** każda para z listy w punkcie 8 została obejrzana (ma wartość albo świadome zero).
 - **Pary klasyczne po kerningu automatycznym:** po każdym przeliczeniu kerningu (metodą pola, z narzędzia, z klas) sprawdź stałą listę: `P. P, T. T, V. Y. W. F.` `AV AW AY AT VA WA YA LT LY` `Wa Wo Va Vo Ya Yo Ta To Te Fo Fa Pa Po`. Zero w tej grupie to błąd, nie świadoma decyzja — metoda pola gubi te pary (punkt 10, nawis). Pary podobne mają wartości tego samego rzędu (AV, AW, AY różnią się najwyżej o połowę). Próba w 72 px w najcieńszej i najgrubszej odmianie.
