@@ -6,6 +6,7 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-14 | Napięcie łuków i symetrię węzłów mierzy `luki.py`; przy porównaniu wersji podaj medianę napięcia zewnętrznego i wewnętrznego obu wersji oraz głębokość wcięć w złączach | `SKILL.md` narzędzia, `narzedzia/luki.py` | Przebudowana wersja kroju miała wszystkie łuki zewnętrzne okrąglejsze (0,59 → 0,53) przy niezmienionych wewnętrznych, a ogląd arkusza tego nie pokazał |
 | 2026-12-14 | Kolizją jest też zbliżenie poniżej ok. 0,22 pnia + 8 j., nie tylko nachodzenie konturów; sprawdzane we wszystkich narożnikach osi | `odsadki-kerning.md` 11 | Kontrola „0 styków” przepuściła kilkadziesiąt par oddalonych o 0–2 j. w odmianach skrajnych |
 | 2026-12-14 | Kerning większy niż połowa szerokości węższego znaku pary to błąd automatu | `odsadki-kerning.md` 11 | Automat rozsuwający kolizje dał +577 i +309 j. w parach z „j” |
 | 2026-12-14 | Kąt akcentów skośnych stały w osiach rodziny ±3° | `diakrytyka.md` 1 | Kąt akutu zmieniał się w osi grubości z 53° do 43° |

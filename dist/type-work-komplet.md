@@ -83,6 +83,7 @@ Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt
 | `rownowaga.py FONT [FONT…]` | S s B 8 3 a g, uwaga „litera ucieka” | Cofnięcia góry względem dołu, stosunek szerokości, środki — na projekcie i wzorcach naraz |
 | `odstepy.py FONT [--wzorzec F] [--tabela]` | Etapy 3–4, odmiana z cudzym kerningiem | Kolizje par, pary ciaśniejsze niż we wzorcu, pary lustrzane, odsadki znaków symetrycznych |
 | `nakladka.py FONT WZÓR.png --tekst …` | Odtwarzanie kroju z grafiki | Kontur na wzorze, zgodność pola (IoU) dla każdego znaku, obraz różnic |
+| `luki.py FONT [FONT…] [--tabela]` | Porównanie wersji, harmonizacja łuków, uwaga „litera krzywa” | Napięcie każdego łuku (miara niezależna od liczby węzłów), rozrzut między lustrzanymi łukami i wobec mediany fontu; symetria znaków symetrycznych i węzły bez lustrzanego odpowiednika |
 | `diakrytyki.py FONT [--jezyki pl,cs]` | Znaki z akcentami | Kierunek, kąt, położenie i forma akcentów według języków, pokrycie |
 | `zbuduj.py` | Po zmianie instrukcji | Wersja jednoplikowa, paczka `.skill`, kontrola nazw i cytatów |
 
@@ -1383,6 +1384,7 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-14 | Napięcie łuków i symetrię węzłów mierzy `luki.py`; przy porównaniu wersji podaj medianę napięcia zewnętrznego i wewnętrznego obu wersji oraz głębokość wcięć w złączach | `SKILL.md` narzędzia, `narzedzia/luki.py` | Przebudowana wersja kroju miała wszystkie łuki zewnętrzne okrąglejsze (0,59 → 0,53) przy niezmienionych wewnętrznych, a ogląd arkusza tego nie pokazał |
 | 2026-12-14 | Kolizją jest też zbliżenie poniżej ok. 0,22 pnia + 8 j., nie tylko nachodzenie konturów; sprawdzane we wszystkich narożnikach osi | `odsadki-kerning.md` 11 | Kontrola „0 styków” przepuściła kilkadziesiąt par oddalonych o 0–2 j. w odmianach skrajnych |
 | 2026-12-14 | Kerning większy niż połowa szerokości węższego znaku pary to błąd automatu | `odsadki-kerning.md` 11 | Automat rozsuwający kolizje dał +577 i +309 j. w parach z „j” |
 | 2026-12-14 | Kąt akcentów skośnych stały w osiach rodziny ±3° | `diakrytyka.md` 1 | Kąt akutu zmieniał się w osi grubości z 53° do 43° |

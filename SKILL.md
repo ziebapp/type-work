@@ -82,6 +82,7 @@ Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt
 | `rownowaga.py FONT [FONT…]` | S s B 8 3 a g, uwaga „litera ucieka” | Cofnięcia góry względem dołu, stosunek szerokości, środki — na projekcie i wzorcach naraz |
 | `odstepy.py FONT [--wzorzec F] [--tabela]` | Etapy 3–4, odmiana z cudzym kerningiem | Kolizje par, pary ciaśniejsze niż we wzorcu, pary lustrzane, odsadki znaków symetrycznych |
 | `nakladka.py FONT WZÓR.png --tekst …` | Odtwarzanie kroju z grafiki | Kontur na wzorze, zgodność pola (IoU) dla każdego znaku, obraz różnic |
+| `luki.py FONT [FONT…] [--tabela]` | Porównanie wersji, harmonizacja łuków, uwaga „litera krzywa” | Napięcie każdego łuku (miara niezależna od liczby węzłów), rozrzut między lustrzanymi łukami i wobec mediany fontu; symetria znaków symetrycznych i węzły bez lustrzanego odpowiednika |
 | `diakrytyki.py FONT [--jezyki pl,cs]` | Znaki z akcentami | Kierunek, kąt, położenie i forma akcentów według języków, pokrycie |
 | `zbuduj.py` | Po zmianie instrukcji | Wersja jednoplikowa, paczka `.skill`, kontrola nazw i cytatów |
 
