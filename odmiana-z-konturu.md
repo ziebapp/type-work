@@ -50,6 +50,7 @@ Dlaczego: znak liczony jako osobny kontur rozjeżdża się z literą. Promienie 
 
 - Grubość lokalną mierz promieniem przez czerń, prostopadle do brzegu. Stosuj osobny mnożnik dla kresek pionowych i poziomych — złącza i cienkie poprzeczki zmieniają się wtedy proporcjonalnie, nie o stałą wartość.
 - **Odmiana cieńsza ma mniejszy kontrast.** Wszystko, co w odmianie wyjściowej jest cieńsze od kreski nominalnej (góry e i s, poprzeczka e, gałęzie łuków przy pniu, akcenty), zbliża się do niej: stosunek do grubości nominalnej podnieś do potęgi ok. 0,3 zamiast skalować proporcjonalnie. Przykład: pień 170, góra e 123, poprzeczka 95 → pień 70, kreska pozioma 66, góra e 62, poprzeczka 56. Skalowanie proporcjonalne dało 54 i 42 — cienkie elementy krzywych były wyraźnie za cienkie. Przy pogrubianiu zmieniaj proporcjonalnie.
+- Znaki zbudowane z tej samej kreski (= ÷ ≤ ≥ ± − + oraz kreski w € £ ¥) dostają ten sam przyrost grubości: poziomy ÷ i ≤ mają w każdej odmianie grubość poziomów =. Sprawdź je obok siebie w jednej próbie.
 - Tam, gdzie promień wchodzi w drugą kreskę (złącze, ogonek, cedylla), grubość weź z najbliższych miejsc zmierzonych na czystej kresce i przelicz z własną styczną punktu. Pomiar przez złącze zostawia garb w świetle.
 - Promień trafiający pod kątem ponad 25° w prostą innej części znaku nie jest pomiarem kreski. Koniec kreski wchodzący w inną część znaku (skos dwójki w podstawę) odmierzaj za ostatnim miejscem zmierzonym do przedłużenia drugiego brzegu po prostej.
 - Brzeg światła odmierzaj od **gotowego**, już dopasowanego konturu zewnętrznego, w drugim przebiegu. Wzór liczony z własnej stycznej punktu gubi do 10 j. na narożnikach łuków, bo styczne obu brzegów się różnią.
@@ -147,6 +148,8 @@ Poprawkę nakładaną na gotową literę (np. korektę równowagi) nałóż na k
 - Po znalezieniu błędu w jednym znaku od razu przeszukaj cały zestaw pod kątem tego samego objawu.
 
 ## 12. Odsadki i kerning nowego mastera
+
+Kerning odmiany wyjściowej przeniesiony bez zmian do odmiany grubszej robi pary ciaśniejsze (znaki rosną na zewnątrz), a do cieńszej — luźniejsze. Porównaj odmianę z wyjściową: `narzedzia/odstepy.py ODMIANA --wzorzec WYJŚCIOWA` i przelicz pary, które zmieniły odległość konturów o więcej niż kilka jednostek.
 
 Nie zgaduj mnożników. Zmierz odstępy par w nowym masterze i w wyjściowym i dobierz mnożnik z mediany; pary, które zrobiły się za ciasne (T z minuskułą w odmianie grubej), popraw osobno. Po zmianie skrajnych wysokości znaków (nawiasy, klamry) przelicz ich pary od nowa.
 

@@ -4,6 +4,8 @@
   kolizje     pary, w których kontury sąsiadów się stykają albo zbliżają poniżej progu (ułamek pnia + 8 j.)
   ciasniej    z --wzorzec: pary wyraźnie ciaśniejsze niż we wzorcu (odmianie wyjściowej) — o ponad 6 j.
   lustra      pary lustrzane (AV/VA, (H/H), «/») z różną wartością kerningu
+  akcenty     para liter podstawowych ma kerning, a ta sama para ze znakiem z akcentem (ć ł, Ś ó…) inny albo żaden —
+              znak z akcentem wypadł z klasy kerningowej
   symetria    znaki symetryczne (o O H I x v A V W X 0 8 …) z różnymi odsadkami lewą i prawą (ponad 5% szer.)
   --tabela    odsadki lewa/prawa i szerokość pola znaków kontrolnych (n o H O i grupy)
 
@@ -100,6 +102,31 @@ def main():
     print('\n== lustra: %d' % len(mir))
     for m in mir[:a.limit]:
         print('   ' + m)
+    import unicodedata
+    base = {}
+    for c in ch:
+        b = unicodedata.normalize('NFD', c)[0]
+        if b != c and F.glyph(b):
+            base.setdefault(b, []).append(c)
+    base.update({'l': base.get('l', []) + ['ł'] if F.glyph('ł') else base.get('l', []),
+                 'L': base.get('L', []) + ['Ł'] if F.glyph('Ł') else base.get('L', [])})
+    acc = []
+    letters = [c for c in ch if c.isalpha()]
+    for x in letters:
+        for y in letters:
+            if unicodedata.normalize('NFD', x)[0] != x or unicodedata.normalize('NFD', y)[0] != y:
+                continue
+            k0 = kern_value(st, x, y)
+            for x2 in [x] + base.get(x, []):
+                for y2 in [y] + base.get(y, []):
+                    if (x2, y2) == (x, y):
+                        continue
+                    k = kern_value(st, x2, y2)
+                    if k != k0:
+                        acc.append((abs(k - k0), '%s%s %d / %s%s %d' % (x, y, k0, x2, y2, k)))
+    acc.sort(reverse=True)
+    print('\n== akcenty (kerning pary podstawowej wobec pary ze znakiem z akcentem): %d' % len(acc))
+    print('   ' + '   '.join(m for _, m in acc[:a.limit]))
     sym = []
     for c in SYM:
         g = F.glyph(c)

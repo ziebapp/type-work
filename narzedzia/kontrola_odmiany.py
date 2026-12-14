@@ -199,6 +199,8 @@ def main():
                         a_, b_ = Gr.thick(pr, unit(tr), 25), Gv.thick(pv, unit(tv), 25)
                         if not a_ or not b_ or a_ > 1.5 * Sr:      # promień wzdłuż kreski albo przez złącze — to nie grubość
                             continue
+                        if math.dist(P[0], P[-1]) < 0.8 * a_:      # segment krótszy od pomiaru = zakończenie kreski: mierzy długość
+                            continue
                         poz = abs(tr[0]) > abs(tr[1])               # brzeg poziomy = kreska pozioma: osobny mnożnik
                         n0, n1 = (Hr, Hv) if poz else (Sr, Sv)
                         x = a_ / n0
@@ -240,22 +242,14 @@ def main():
     if 'nakladki' in tests:
         try:
             import pathops
-            from fontTools.pens.basePen import BasePen
-
-            def area_after(cs):
-                pth = pathops.Path(); pen = pth.getPen()
-                for c in cs:
-                    pen.moveTo(c['start'])
-                    for op, pts in c['segs']:
-                        (pen.lineTo if op == 'L' else pen.curveTo)(*pts)
-                    pen.closePath()
-                raw = abs(sum(sarea(c) for c in cs))
-                pth.simplify(fix_winding=True)
-                return raw, abs(pth.area)
+            from twlib import overlaps_and_direction
             for g in ok_struct:
-                rr, pr_ = area_after(R.contours(g)); rv, pv_ = area_after(V.contours(g))
-                if abs(pv_ - rv) > 0.004 * rv + 30 and not abs(pr_ - rr) > 0.004 * rr + 30:
-                    res['nakladki'].append((abs(pv_ - rv), g, 'pole %d, po usunięciu nakładek %d' % (rv, pv_)))
+                ovr, _ = overlaps_and_direction(R.contours(g))
+                ovv, _ = overlaps_and_direction(V.contours(g))
+                new_ = {(i, j) for i, j, _ in ovv} - {(i, j) for i, j, _ in ovr}
+                for i, j, ar_ in ovv:
+                    if (i, j) in new_:
+                        res['nakladki'].append((ar_, g, 'nowa nakładka konturów c%d i c%d (%d j²)' % (i, j, ar_)))
         except ImportError:
             print('nakladki: brak skia-pathops (pip install skia-pathops) — test pominięty')
 

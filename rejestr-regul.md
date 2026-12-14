@@ -6,6 +6,9 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-14 | Każdą parę liter podstawowych porównaj z tą samą parą ze znakiem z akcentem; zero przy niezerowej parze podstawowej to znak poza klasą | `odsadki-kerning.md` 7 i 11 | W kroju z gęstym kerningiem około 200 par z polskimi akcentami miało 0 zamiast −80 do −160 (To/Tó, AV/ĄV, cł/ćł) |
+| 2026-12-14 | Kerning przeniesiony do odmiany grubszej porównaj z wyjściową: znaki rosną na zewnątrz i pary się zacieśniają | `odmiana-z-konturu.md` 12 | W odmianie najgrubszej z kerningiem odmiany wyjściowej kilkaset par było ciaśniejszych o 25–30 j. |
+| 2026-12-14 | Znaki z tą samą kreską (= ÷ ≤ ≥ ± −) dostają w odmianie ten sam przyrost grubości poziomej | `odmiana-z-konturu.md` 3 | W odmianie najgrubszej poprzeczki ÷ i ≤ zostały prawie w grubości wyjściowej, a = przybrało |
 | 2026-12-14 | Kontrole pomiarowe mają gotowe skrypty w `narzedzia/`; pomiaru, którego brakuje, nie liczy się jednorazowo w rozmowie, tylko dopisuje jako skrypt | `SKILL.md` narzędzia i kontrole | Pomiary z wcześniejszych prac istniały tylko w kodzie poszczególnych projektów, a skill odsyłał do nich bez narzędzi |
 | 2026-12-14 | Poprawkę rysowaną przez projektanta przenoś na węzły istniejącego konturu; ruszona tylko poprawiana krawędź; w literze symetrycznej przenieś lustrzanie; zaakceptowany znak zamrożony | `SKILL.md` praca z użytkownikiem | Przegląd i akceptacja znaków na stronie z rysowaniem, przeciąganiem brzegu i komentarzami |
 | 2026-12-14 | Zatwierdzoną poprawkę jednego miejsca proponuj w miejscach o tym samym ciągu segmentów w tej samej grupie znaków; projektant może zostawić ją lokalnie | `SKILL.md` praca z użytkownikiem | Wspólne poprawki punktów w kroju grubym, przenoszone na analogiczne łuki i narożniki |

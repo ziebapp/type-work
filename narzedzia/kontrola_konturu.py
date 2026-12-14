@@ -9,13 +9,13 @@ Testy (nazwy do --tylko):
   mikro         odcinki krótsze niż 4 j. i zbędne węzły na prostej
   wezly         łuk z więcej niż 3 węzłami między punktami skrajnymi (z --obrys: kontur obrysowany, 2–3 węzły na łuk)
   calkowite     współrzędne niecałkowite
-  kierunek      kontury zewnętrzne i wewnętrzne w przeciwnych kierunkach; kierunek zgodny z formatem pliku
-  nakladki      nakładki i samoprzecięcia (wymaga skia-pathops)
+  kierunek      bryły jednym kierunkiem, otwory przeciwnym (np. akcent odwrócony wobec litery); kierunek zgodny z formatem
+  nakladki      bryły nachodzące na siebie (wymaga skia-pathops)
   ots           walidacja pliku przez OTS (wymaga opentype-sanitizer), tylko OTF/TTF/WOFF
 
 Wskazanie to miejsce do obejrzenia z węzłami (arkusze.py --wezly), nie wyrok. Kod wyjścia 1, gdy są wskazania."""
 import sys, math, argparse, os
-from twlib import Font, seg_list, sarea, flatten, cubic_pt, curvature, angle_between, parse_glyphs
+from twlib import Font, seg_list, sarea, flatten, cubic_pt, curvature, angle_between, parse_glyphs, overlaps_and_direction
 
 TESTS = ['ekstrema', 'zalamania', 'krzywizna', 'uchwyty', 'prawie', 'mikro', 'wezly', 'calkowite', 'kierunek', 'nakladki', 'ots']
 
@@ -61,6 +61,12 @@ def main():
     tests = a.tylko.split(',') if a.tylko else TESTS
     res = {t: [] for t in TESTS}
     cff = F.tt is not None and ('CFF ' in F.tt or 'CFF2' in F.tt)
+    try:
+        import pathops
+        pathops_ok = True
+    except ImportError:
+        pathops_ok = False
+        print('nakladki/kierunek: brak skia-pathops (pip install skia-pathops) — część testów pominięta')
     for g in parse_glyphs(F, a.glify):
         cs = F.contours(g)
         if not cs:
@@ -124,28 +130,19 @@ def main():
                         run = 0
                 else:
                     run = 0
-        if 'kierunek' in tests and len(cs) > 1:
+        if 'kierunek' in tests and cs:
             ar = [sarea(c) for c in cs]
             outer = max(range(len(cs)), key=lambda i: abs(ar[i]))
             want = (-1 if cff else 1)                          # CFF: zewnętrzny przeciwnie do zegara; TrueType: zgodnie
             if F.tt is not None and ar[outer] * want > 0:
-                res['kierunek'].append((0, L, 'kontur zewnętrzny w kierunku niezgodnym z formatem %s' % ('CFF' if cff else 'TrueType')))
-        if 'nakladki' in tests:
-            try:
-                import pathops
-                pth = pathops.Path(); pen = pth.getPen()
-                for c in cs:
-                    pen.moveTo(c['start'])
-                    for op, pts in c['segs']:
-                        (pen.lineTo if op == 'L' else pen.curveTo)(*pts)
-                    pen.closePath()
-                raw = abs(sum(sarea(c) for c in cs))
-                pth.simplify(fix_winding=True)
-                if abs(abs(pth.area) - raw) > 0.004 * raw + 30:
-                    res['nakladki'].append((0, L, 'pole %d, po usunięciu nakładek %d' % (raw, abs(pth.area))))
-            except ImportError:
-                if 'nakladki' in tests:
-                    tests.remove('nakladki'); print('nakladki: brak skia-pathops — test pominięty')
+                res['kierunek'].append((1, L, 'kontur zewnętrzny w kierunku niezgodnym z formatem %s' % ('CFF' if cff else 'TrueType')))
+        if ('nakladki' in tests or 'kierunek' in tests) and pathops_ok:
+            ov, bad = overlaps_and_direction(cs)
+            if 'nakladki' in tests:
+                for i, j, ar_ in ov:
+                    res['nakladki'].append((ar_, L, 'kontury c%d i c%d nachodzą na siebie (część wspólna %d j²)' % (i, j, ar_)))
+            if 'kierunek' in tests and bad:
+                res['kierunek'].append((0, L, 'kontur %s w kierunku niezgodnym z resztą znaku (bryły jednym kierunkiem, otwory przeciwnym)' % ', '.join('c%d' % i for i in bad)))
     if 'ots' in tests and F.tt is not None:
         try:
             import ots

@@ -90,6 +90,7 @@ Oko rozstrzyga, ale obliczenie daje spójny punkt startu i wykrywa odstępstwa.
 - Klasy tworzy kształt **boku**, nie cały znak. Każdy znak należy do jednej klasy jako pierwszy w parze (liczy się jego prawy bok) i do jednej jako drugi (liczy się lewy bok). „D” jako pierwszy idzie z O, jako drugi z H.
 - W UFO: `public.kern1.*` to klasy znaku pierwszego, `public.kern2.*` drugiego.
 - Znaki akcentowane wchodzą do klasy znaku bazowego. Szerokie akcenty i ogonki dostają **wyjątki** (para znak–klasa lub znak–znak nadpisująca wartość klasy).
+- **Kontrola przynależności akcentów.** Po eksporcie porównaj każdą parę liter podstawowych z tą samą parą, w której jedna litera ma akcent (To/Tó, AV/ĄV, Ya/Yą, Ts/Tś, cł/ćł, LT/ŁT): wartość ma być ta sama albo różnić się świadomym wyjątkiem. Zero przy niezerowej parze podstawowej znaczy zwykle, że znak z akcentem nie trafił do klasy — w kroju z gęstym kerningiem daje to dziury w co drugim polskim słowie. Pomiar: `narzedzia/odstepy.py FONT` (test „akcenty”), potem ogląd par w składzie. Litery z kreską (ł Ł) mają inny bok niż l L — dla nich różnica bywa zamierzona, ale też ją obejrzyj.
 - Kolejność zapisu: klasa–klasa jako reguła, potem wyjątki. Ogólne najpierw, szczególne na końcu.
 - Klasy są takie same we wszystkich masterach. Buduj je z identycznych profili boków w odmianie podstawowej, a wyjątek dodawaj tam, gdzie w którejkolwiek odmianie wartość pary różni się od wartości klasy o więcej niż próg (rząd 8 jednostek).
 - Cztery poziomy korekty: klasa–klasa, znak–klasa, klasa–znak, znak–znak. Dla każdej potwierdzonej korekty wybierz najniższy poziom, który ją obejmuje.
@@ -130,6 +131,8 @@ Pracuj blokami, od największych dziur. Po każdym bloku próba.
 **Znane ograniczenie metody.** Głębokość dobrana do odsadek (15–20% wysokości strefy) jest za płytka dla par z nawisem: T V W Y P F przed minuskułą oraz L przed T V Y. Biel pod daszkiem lub obok skosu zostaje obcięta i kerning wychodzi kilkukrotnie za mały. Dla tych par licz pole z głębokością sięgającą osi pnia lub skosu albo traktuj wynik jako dolną granicę i ustaw wartość okiem. Pary z S i s metoda potrafi zawyżać — rozstrzyga próba.
 
 ## 11. Kontrola
+
+Skrypt: `narzedzia/odstepy.py FONT [--wzorzec F]` — kolizje, pary ciaśniejsze niż we wzorcu, lustra, akcenty w klasach, odsadki znaków symetrycznych.
 
 - **Kolizje:** dla wszystkich par z kerningiem i dla par z listy kolizji policz najmniejszą odległość konturów — zero lub ujemna to błąd.
 - **Symetria:** pary lustrzane mają zgodne wartości.

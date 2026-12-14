@@ -387,3 +387,60 @@ def parse_glyphs(font, spec):
         if g and g not in out:
             out.append(g)
     return out
+
+
+# --------------------------------------------------------- nakładki i kierunek
+def _region(c):
+    import pathops
+    p = pathops.Path(); pen = p.getPen()
+    pen.moveTo(c['start'])
+    for op, pts in c['segs']:
+        (pen.lineTo if op == 'L' else pen.curveTo)(*pts)
+    pen.closePath()
+    p.simplify(fix_winding=True)
+    return p
+
+
+def contour_roles(cs):
+    """Dla każdego konturu: (czy otwór, pole ze znakiem, głębokość, rodzic). Głębokość = w ilu większych konturach leży;
+    otwór = głębokość nieparzysta; rodzic = najmniejszy kontur, w którym leży."""
+    areas = [abs(sarea(c)) for c in cs]
+    geos = [Geo([c]) for c in cs]
+    roles = []
+    for i, c in enumerate(cs):
+        x, y = flatten(c, 8)[0]
+        par = [j for j in range(len(cs)) if j != i and areas[j] > areas[i] and geos[j].inside(x, y)]
+        parent = min(par, key=lambda j: areas[j]) if par else None
+        roles.append((len(par) % 2 == 1, sarea(c), len(par), parent))
+    return roles
+
+
+def overlaps_and_direction(cs, min_area=20):
+    """(nakładki, kierunek): bryły (kontur minus jego otwory), które się przecinają, oraz kontury, których kierunek
+    nie pasuje do reszty (bryły jednym kierunkiem, otwory przeciwnym). Wymaga skia-pathops."""
+    import pathops
+    roles = contour_roles(cs)
+    solids = [i for i, r in enumerate(roles) if not r[0]]
+    reg = {}
+    for i in solids:
+        p = _region(cs[i])
+        for j, r in enumerate(roles):
+            if r[0] and r[3] == i:
+                p = pathops.op(p, _region(cs[j]), pathops.PathOp.DIFFERENCE)
+        reg[i] = p
+    ov = []
+    for a in range(len(solids)):
+        for b in range(a + 1, len(solids)):
+            i, j = solids[a], solids[b]
+            inter = pathops.op(reg[i], reg[j], pathops.PathOp.INTERSECTION)
+            if abs(inter.area) > min_area:
+                ov.append((i, j, abs(inter.area)))
+    ref = max(range(len(cs)), key=lambda i: abs(roles[i][1])) if cs else None
+    bad = []
+    if ref is not None:
+        s0 = 1 if roles[ref][1] > 0 else -1
+        for i, r in enumerate(roles):
+            want = -s0 if r[0] else s0
+            if r[1] * want < 0:
+                bad.append(i)
+    return ov, bad

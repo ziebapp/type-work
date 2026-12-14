@@ -686,6 +686,7 @@ Oko rozstrzyga, ale obliczenie daje spójny punkt startu i wykrywa odstępstwa.
 - Klasy tworzy kształt **boku**, nie cały znak. Każdy znak należy do jednej klasy jako pierwszy w parze (liczy się jego prawy bok) i do jednej jako drugi (liczy się lewy bok). „D” jako pierwszy idzie z O, jako drugi z H.
 - W UFO: `public.kern1.*` to klasy znaku pierwszego, `public.kern2.*` drugiego.
 - Znaki akcentowane wchodzą do klasy znaku bazowego. Szerokie akcenty i ogonki dostają **wyjątki** (para znak–klasa lub znak–znak nadpisująca wartość klasy).
+- **Kontrola przynależności akcentów.** Po eksporcie porównaj każdą parę liter podstawowych z tą samą parą, w której jedna litera ma akcent (To/Tó, AV/ĄV, Ya/Yą, Ts/Tś, cł/ćł, LT/ŁT): wartość ma być ta sama albo różnić się świadomym wyjątkiem. Zero przy niezerowej parze podstawowej znaczy zwykle, że znak z akcentem nie trafił do klasy — w kroju z gęstym kerningiem daje to dziury w co drugim polskim słowie. Pomiar: `narzedzia/odstepy.py FONT` (test „akcenty”), potem ogląd par w składzie. Litery z kreską (ł Ł) mają inny bok niż l L — dla nich różnica bywa zamierzona, ale też ją obejrzyj.
 - Kolejność zapisu: klasa–klasa jako reguła, potem wyjątki. Ogólne najpierw, szczególne na końcu.
 - Klasy są takie same we wszystkich masterach. Buduj je z identycznych profili boków w odmianie podstawowej, a wyjątek dodawaj tam, gdzie w którejkolwiek odmianie wartość pary różni się od wartości klasy o więcej niż próg (rząd 8 jednostek).
 - Cztery poziomy korekty: klasa–klasa, znak–klasa, klasa–znak, znak–znak. Dla każdej potwierdzonej korekty wybierz najniższy poziom, który ją obejmuje.
@@ -726,6 +727,8 @@ Pracuj blokami, od największych dziur. Po każdym bloku próba.
 **Znane ograniczenie metody.** Głębokość dobrana do odsadek (15–20% wysokości strefy) jest za płytka dla par z nawisem: T V W Y P F przed minuskułą oraz L przed T V Y. Biel pod daszkiem lub obok skosu zostaje obcięta i kerning wychodzi kilkukrotnie za mały. Dla tych par licz pole z głębokością sięgającą osi pnia lub skosu albo traktuj wynik jako dolną granicę i ustaw wartość okiem. Pary z S i s metoda potrafi zawyżać — rozstrzyga próba.
 
 ## 11. Kontrola
+
+Skrypt: `narzedzia/odstepy.py FONT [--wzorzec F]` — kolizje, pary ciaśniejsze niż we wzorcu, lustra, akcenty w klasach, odsadki znaków symetrycznych.
 
 - **Kolizje:** dla wszystkich par z kerningiem i dla par z listy kolizji policz najmniejszą odległość konturów — zero lub ujemna to błąd.
 - **Symetria:** pary lustrzane mają zgodne wartości.
@@ -1049,6 +1052,7 @@ Dlaczego: znak liczony jako osobny kontur rozjeżdża się z literą. Promienie 
 
 - Grubość lokalną mierz promieniem przez czerń, prostopadle do brzegu. Stosuj osobny mnożnik dla kresek pionowych i poziomych — złącza i cienkie poprzeczki zmieniają się wtedy proporcjonalnie, nie o stałą wartość.
 - **Odmiana cieńsza ma mniejszy kontrast.** Wszystko, co w odmianie wyjściowej jest cieńsze od kreski nominalnej (góry e i s, poprzeczka e, gałęzie łuków przy pniu, akcenty), zbliża się do niej: stosunek do grubości nominalnej podnieś do potęgi ok. 0,3 zamiast skalować proporcjonalnie. Przykład: pień 170, góra e 123, poprzeczka 95 → pień 70, kreska pozioma 66, góra e 62, poprzeczka 56. Skalowanie proporcjonalne dało 54 i 42 — cienkie elementy krzywych były wyraźnie za cienkie. Przy pogrubianiu zmieniaj proporcjonalnie.
+- Znaki zbudowane z tej samej kreski (= ÷ ≤ ≥ ± − + oraz kreski w € £ ¥) dostają ten sam przyrost grubości: poziomy ÷ i ≤ mają w każdej odmianie grubość poziomów =. Sprawdź je obok siebie w jednej próbie.
 - Tam, gdzie promień wchodzi w drugą kreskę (złącze, ogonek, cedylla), grubość weź z najbliższych miejsc zmierzonych na czystej kresce i przelicz z własną styczną punktu. Pomiar przez złącze zostawia garb w świetle.
 - Promień trafiający pod kątem ponad 25° w prostą innej części znaku nie jest pomiarem kreski. Koniec kreski wchodzący w inną część znaku (skos dwójki w podstawę) odmierzaj za ostatnim miejscem zmierzonym do przedłużenia drugiego brzegu po prostej.
 - Brzeg światła odmierzaj od **gotowego**, już dopasowanego konturu zewnętrznego, w drugim przebiegu. Wzór liczony z własnej stycznej punktu gubi do 10 j. na narożnikach łuków, bo styczne obu brzegów się różnią.
@@ -1146,6 +1150,8 @@ Poprawkę nakładaną na gotową literę (np. korektę równowagi) nałóż na k
 - Po znalezieniu błędu w jednym znaku od razu przeszukaj cały zestaw pod kątem tego samego objawu.
 
 ## 12. Odsadki i kerning nowego mastera
+
+Kerning odmiany wyjściowej przeniesiony bez zmian do odmiany grubszej robi pary ciaśniejsze (znaki rosną na zewnątrz), a do cieńszej — luźniejsze. Porównaj odmianę z wyjściową: `narzedzia/odstepy.py ODMIANA --wzorzec WYJŚCIOWA` i przelicz pary, które zmieniły odległość konturów o więcej niż kilka jednostek.
 
 Nie zgaduj mnożników. Zmierz odstępy par w nowym masterze i w wyjściowym i dobierz mnożnik z mediany; pary, które zrobiły się za ciasne (T z minuskułą w odmianie grubej), popraw osobno. Po zmianie skrajnych wysokości znaków (nawiasy, klamry) przelicz ich pary od nowa.
 
@@ -1364,6 +1370,9 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-14 | Każdą parę liter podstawowych porównaj z tą samą parą ze znakiem z akcentem; zero przy niezerowej parze podstawowej to znak poza klasą | `odsadki-kerning.md` 7 i 11 | W kroju z gęstym kerningiem około 200 par z polskimi akcentami miało 0 zamiast −80 do −160 (To/Tó, AV/ĄV, cł/ćł) |
+| 2026-12-14 | Kerning przeniesiony do odmiany grubszej porównaj z wyjściową: znaki rosną na zewnątrz i pary się zacieśniają | `odmiana-z-konturu.md` 12 | W odmianie najgrubszej z kerningiem odmiany wyjściowej kilkaset par było ciaśniejszych o 25–30 j. |
+| 2026-12-14 | Znaki z tą samą kreską (= ÷ ≤ ≥ ± −) dostają w odmianie ten sam przyrost grubości poziomej | `odmiana-z-konturu.md` 3 | W odmianie najgrubszej poprzeczki ÷ i ≤ zostały prawie w grubości wyjściowej, a = przybrało |
 | 2026-12-14 | Kontrole pomiarowe mają gotowe skrypty w `narzedzia/`; pomiaru, którego brakuje, nie liczy się jednorazowo w rozmowie, tylko dopisuje jako skrypt | `SKILL.md` narzędzia i kontrole | Pomiary z wcześniejszych prac istniały tylko w kodzie poszczególnych projektów, a skill odsyłał do nich bez narzędzi |
 | 2026-12-14 | Poprawkę rysowaną przez projektanta przenoś na węzły istniejącego konturu; ruszona tylko poprawiana krawędź; w literze symetrycznej przenieś lustrzanie; zaakceptowany znak zamrożony | `SKILL.md` praca z użytkownikiem | Przegląd i akceptacja znaków na stronie z rysowaniem, przeciąganiem brzegu i komentarzami |
 | 2026-12-14 | Zatwierdzoną poprawkę jednego miejsca proponuj w miejscach o tym samym ciągu segmentów w tej samej grupie znaków; projektant może zostawić ją lokalnie | `SKILL.md` praca z użytkownikiem | Wspólne poprawki punktów w kroju grubym, przenoszone na analogiczne łuki i narożniki |
