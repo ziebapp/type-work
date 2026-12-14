@@ -30,6 +30,7 @@ Czytaj plik przed wejściem w dany etap, nie wszystkie naraz.
 | `kalibracja.md` | Na początku każdej pracy: pomiary wzorców i wnioski z ćwiczeń — mają pierwszeństwo przed zakresami startowymi |
 | `rejestr-regul.md` | Na początku każdej pracy: lista reguł dopisanych po poprawkach, od najnowszej |
 | `program-treningowy.md` | Ćwiczenia kalibracyjne, na prośbę użytkownika |
+| `narzedzia/` | Skrypty pomiarowe i próby (tabela niżej, „Narzędzia”) — uruchamiaj je zamiast pisać pomiar od nowa |
 
 ## Pętla pracy
 
@@ -37,7 +38,7 @@ Stosuj ją na każdym etapie, także przy drobnej poprawce:
 
 1. Ustal parametry (pomiar wzorca albo karta DNA).
 2. Zbuduj znak, odsadkę lub parę.
-3. Wyrenderuj próbę: znak duży z węzłami, słowa w 72 px, tekst w 16–24 px, tekst w 9–12 px; dodatkowo wersję rozmytą i negatyw. Znaki trudne (a s g S R) pokaż też obok kroju wzorcowego tego samego rodzaju, w tym samym rozmiarze. Znaki pokrewne i akcenty pokaż dodatkowo w próbie nakładkowej (`geometria-liter.md`, punkt 10).
+3. Wyrenderuj próbę: znak duży z węzłami, słowa w 72 px, tekst w 16–24 px, tekst w 9–12 px; dodatkowo wersję rozmytą i negatyw (`narzedzia/proba.py`, `narzedzia/arkusze.py --wezly`). Znaki trudne (a s g S R) pokaż też obok kroju wzorcowego tego samego rodzaju, w tym samym rozmiarze. Znaki pokrewne i akcenty pokaż dodatkowo w próbie nakładkowej (`geometria-liter.md`, punkt 10).
 4. Obejrzyj obraz i wypisz wady według listy oglądu.
 5. Popraw i wróć do 3. Kończysz, gdy lista jest pusta.
 
@@ -49,16 +50,35 @@ Wynik raportujesz dopiero po obejrzeniu próby. Jeśli nie możesz wyrenderować
 
 Zanim napiszesz, że zestaw jest sprawdzony, uruchom pomiary na **każdym** znaku i rozstrzygnij każde wskazanie: obejrzyj znak z węzłami i nie uznawaj wskazania za szum bez obejrzenia.
 
-1. **Wysokości:** najwyższy i najniższy punkt każdego znaku wobec wzorca lub odmiany wyjściowej (kropki na linii bazowej, nawiasy, wydłużenia dolne).
-2. **Znaki złożone:** litera z dodanym elementem (ogonek, cedylla, przekreślenie, ogon Q) jest punkt w punkt literą podstawową.
-3. **Grubość kreski** w każdym segmencie wobec oczekiwanej, osobno w złączach kresek (szyjka przy wcięciu).
-4. **Współliniowość:** krawędzie kreski przeciętej inną kreską leżą na jednej prostej.
-5. **Równowaga** znaków dwukondygnacyjnych (S s B 8 3 a g): położenie góry względem dołu wobec wzorców tego samego rodzaju.
-6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany.
-7. **Odstępy:** kolizje par, pary lustrzane, pokrycie listy par.
+1. **Wysokości:** najwyższy i najniższy punkt każdego znaku wobec wzorca lub odmiany wyjściowej (kropki na linii bazowej, nawiasy, wydłużenia dolne) — `kontrola_odmiany.py --tylko wysokosci`.
+2. **Znaki złożone:** litera z dodanym elementem (ogonek, cedylla, przekreślenie, ogon Q) jest punkt w punkt literą podstawową — `kontrola_odmiany.py --tylko zlozone`.
+3. **Grubość kreski** w każdym segmencie wobec oczekiwanej, osobno w złączach kresek (szyjka przy wcięciu) — `kontrola_odmiany.py --tylko grubosc`.
+4. **Współliniowość:** krawędzie kreski przeciętej inną kreską leżą na jednej prostej — `kontrola_odmiany.py --tylko wspolliniowosc`.
+5. **Równowaga** znaków dwukondygnacyjnych (S s B 8 3 a g): położenie góry względem dołu wobec wzorców tego samego rodzaju — `rownowaga.py` na projekcie i wzorcach naraz.
+6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne, skoki krzywizny, przypadkowe skosy — `kontrola_konturu.py`; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany (`kontrola_odmiany.py --tylko uchwyty,zalamania,przegiecia`).
+7. **Odstępy:** kolizje par, pary lustrzane, odsadki znaków symetrycznych, pary ciaśniejsze niż we wzorcu — `odstepy.py`.
 8. **Diakrytyka:** kierunek i kąt akcentów, położenie względem litery, znak przyłączony albo osobny zgodnie z językiem, forma karonu przy d t l L, pokrycie znaków dla zadeklarowanych języków — skryptem `narzedzia/diakrytyki.py`, potem ogląd w słowach każdego języka (`diakrytyka.md`, punkt 7).
 
+Każde wskazanie skryptu obejrzyj na arkuszu z węzłami (`arkusze.py --wezly --glify …`). Skrypt wskazuje miejsce, nie wydaje wyroku: część wskazań to zamierzone decyzje rysunku, ale tę decyzję podejmujesz po obejrzeniu, nie z góry.
+
 W raporcie podaj, które pomiary wykonano i z jakim wynikiem; czego nie zmierzono, nazwij wprost. Po znalezieniu błędu w jednym znaku przeszukaj cały zestaw pod kątem tego samego objawu, zanim zgłosisz poprawkę.
+
+## Narzędzia
+
+Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt`: fontTools, numpy, Pillow, opcjonalnie skia-pathops, uharfbuzz, ufoLib2, opentype-sanitizer). Czytają OTF, TTF i UFO, piszą po polsku, kończą się kodem 1, gdy są wskazania. Uruchamiaj je z dowolnego katalogu: `python3 <folder skilla>/narzedzia/<skrypt>.py --help`. Jeśli zadanie wymaga pomiaru, którego tu nie ma, napisz go raz jako nowy skrypt w tym folderze (procedura „Pamięć i uzupełnianie instrukcji”), zamiast liczyć go jednorazowo w rozmowie.
+
+| Skrypt | Kiedy | Co robi |
+|---|---|---|
+| `pomiar.py FONT [FONT…]` | Karta DNA, kalibracja, porównanie odmian | Wysokości, overshoot, pnie, kreska pozioma, kontrast „o”, szerokości i odsadki n o H O; `--ulamki` jako ułamek wysokości x; `--os wght=300,700` dla fontu zmiennego |
+| `proba.py FONT [--wzorzec F]` | Pętla pracy, krok 3 | Ciągi kontrolne 72 px, słowa, tekst 24–9 px, rozmycie i negatyw, wzorzec pod spodem; `--bez-kerningu` pokazuje rytm samych odsadek |
+| `arkusze.py FONT [--wzorzec F] [--wezly] [--duze]` | Ogląd przed raportem, ogląd wskazań | Wszystkie znaki we wspólnej skali, czarne wypełnienie, kontur wzorca pod spodem; z węzłami i uchwytami |
+| `kontrola_konturu.py FONT [--obrys]` | Po każdej przebudowie | Punkty skrajne, załamania, skoki krzywizny, uchwyty, przypadkowe skosy, mikroodcinki, liczba węzłów na łuk, kierunek, nakładki, OTS |
+| `kontrola_odmiany.py WYJŚCIOWA ODMIANA` | Odmiana pochodna (cieńsza, grubsza, pochylona, poprawiona) | Struktura, kierunek, wysokości, znaki złożone, grubość kreski wobec reguły odmiany, proste i skosy, współliniowość, uchwyty, załamania, przegięcia, nakładki |
+| `rownowaga.py FONT [FONT…]` | S s B 8 3 a g, uwaga „litera ucieka” | Cofnięcia góry względem dołu, stosunek szerokości, środki — na projekcie i wzorcach naraz |
+| `odstepy.py FONT [--wzorzec F] [--tabela]` | Etapy 3–4, odmiana z cudzym kerningiem | Kolizje par, pary ciaśniejsze niż we wzorcu, pary lustrzane, odsadki znaków symetrycznych |
+| `nakladka.py FONT WZÓR.png --tekst …` | Odtwarzanie kroju z grafiki | Kontur na wzorze, zgodność pola (IoU) dla każdego znaku, obraz różnic |
+| `diakrytyki.py FONT [--jezyki pl,cs]` | Znaki z akcentami | Kierunek, kąt, położenie i forma akcentów według języków, pokrycie |
+| `zbuduj.py` | Po zmianie instrukcji | Wersja jednoplikowa, paczka `.skill`, kontrola nazw i cytatów |
 
 ## Kolejność etapów
 
@@ -147,6 +167,8 @@ Wypełnij przed narysowaniem pierwszego znaku i trzymaj jako parametry w kodzie,
 - Zatwierdzonych kształtów nie poprawiasz bez prośby. Jeśli widzisz w nich problem, zgłoś go z próbą i propozycją. Znaki, które użytkownik zaakceptował, zapisz jako zamrożone: późniejsza zmiana reguły, która je rusza, musi być pokazana przed/po.
 - Decyzje stylu (karta DNA, znaki-sygnatury, plan rodziny) potwierdzasz przed masową produkcją znaków. Decyzje wykonawcze podejmujesz samodzielnie.
 - Ciągi próby układaj ze znaków, które istnieją w kroju. Jeśli zamówiony ciąg wymaga znaku spoza zestawu, zgłoś to i zaproponuj inny ciąg albo dorysowanie — nie dorysowuj znaku bez pytania i nie oddawaj próby z pustymi polami bez słowa.
+- **Poprawki rysowane przez projektanta** (kreska na obrazie, przeciągnięty brzeg, komentarz przypięty do miejsca na literze): kreska pokazuje miejsce i kierunek zmiany, nie gotowy kontur — przenieś ją na węzły istniejącego konturu, zachowując strukturę punktów, minimalną liczbę węzłów i zgodność z pozostałymi odmianami. Przeciągnięty brzeg jest kształtem docelowym tylko tej krawędzi, którą ruszono (zewnętrznej albo światła); druga zostaje. W literze symetrycznej (o O 0 8 H A V X W) zmianę z bardziej poprawionej strony przenieś lustrzanie na drugą przez oś znaku. Po wdrożeniu pokaż przed/po w tym samym widoku i tej samej skali. Znak oznaczony jako zaakceptowany jest zamrożony.
+- **Poprawka jednego miejsca a analogie.** Po zatwierdzonej poprawce znajdź w kroju miejsca o tym samym rysunku: ten sam ciąg segmentów (rodzaj i kierunek) z dwoma sąsiednimi węzłami po obu stronach, w tej samej grupie znaków (minuskuła, wersaliki, cyfry). Przenieś na nie tę samą zmianę jako **propozycje** do akceptacji, z listą znaków — nie po cichu. Projektant może uznać poprawkę za lokalną; wtedy zostaje tylko w znaku, w którym ją zrobił.
 - Raport zawiera: co zbudowano, tabelę wartości zmierzonych z pliku wynikowego, próby (pliki obrazów), wykonane kontrole z wynikami, wady pozostawione świadomie i pytania do rozstrzygnięcia.
 
 ## Warunki odbioru

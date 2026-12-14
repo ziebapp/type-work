@@ -13,6 +13,7 @@ Interfejsy narzędzi się zmieniają. Przed użyciem funkcji lub opcji sprawdź 
 - Kierunek: w źródłach (UFO, konwencja PostScript) kontur zewnętrzny przeciwnie do ruchu wskazówek zegara, wewnętrzny zgodnie; kompilator odwraca kierunek dla TrueType. Ważna jest spójność — otwory mają kierunek przeciwny do konturu, w którym leżą.
 - Kontury zamknięte, bez samoprzecięć, bez zdublowanych węzłów, bez konturów o zerowej powierzchni.
 - Statyki: nakładki usunięte. Źródła fontu zmiennego: nakładki zachowane.
+- **Narożnik otwarty** (kontury łuku i prostej przechodzą przez siebie w narożniku zamiast spotkać się w jednym punkcie; po usunięciu nakładek daje ostry narożnik) ułatwia interpolację ostrych złączy. Jeśli otwierasz narożnik w jednym masterze, wszystkie mastery dostają tę samą strukturę punktów — w pozostałych narożnik może być otwarty minimalnie. Zamknięty ostry narożnik to jeden punkt dokładnie na przecięciu łuku z prostą. Otwarcie nie zmienia wysokości ani skrajnych punktów znaku; statyki dostają narożnik zamknięty przez usunięcie nakładek.
 - TrueType wymaga krzywych kwadratowych — konwersję zostaw kompilatorowi i sprawdź, że wszystkie mastery skonwertowały się zgodnie.
 - Znaki akcentowane jako komponenty z kotwicami; komponentów nie skaluje się ani nie odbija, jeśli można tego uniknąć.
 
@@ -75,6 +76,8 @@ Kod funkcji generuj z danych (klasy, pary, listy podmian), nie pisz go ręcznie 
 7. Kontrola kolizji kerningu i załamań w instancjach.
 8. Porównanie statyków z instancjami fontu zmiennego — te same kształty i szerokości.
 9. Pomiar kontrolny: wymiary z karty DNA (pień, kreska pozioma, wysokości, overshoot) i odsadki znaków kontrolnych zmierzone z pliku wynikowego osobnym kodem, innym niż ten, który buduje znaki. Rozjazd z parametrami większy niż 1 jednostka to błąd do wyjaśnienia. Raport podaje osobno, co zbudowano i co sprawdzono pomiarem.
+
+Skrypty z `narzedzia/` pokrywają punkty 4 (`kontrola_konturu.py`, test `ots`), 6 (`proba.py` na pliku wynikowym), 7 (`odstepy.py`, `kontrola_odmiany.py` na instancjach) i 9 (`pomiar.py` — kod niezależny od budującego znaki). Statyk z instancją fontu zmiennego porównasz `kontrola_odmiany.py STATYK.otf INSTANCJA.otf` (instancję zapisz `fonttools varLib.instancer`): różnice poza nakładkami to błąd.
 
 Błąd narzędzia traktuj jako informację o pliku, nie o narzędziu: najpierw szukaj przyczyny w źródłach. Jeśli narzędzie walidacji jest niedostępne, nie pomijaj kroku po cichu — wypisz w raporcie, czego nie sprawdzono.
 

@@ -108,7 +108,7 @@ def width_at(c, y):
 
 def main():
     args = sys.argv[1:]
-    if not args: print(__doc__); return
+    if not args or args[0] in ('-h', '--help'): print(__doc__); return
     path = args[0]; langs = None; verbose = '--wszystko' in args
     if '--jezyki' in args: langs = args[args.index('--jezyki') + 1].split(',')
     font = TTFont(path, fontNumber=0); gs = font.getGlyphSet(); cmap = font.getBestCmap()

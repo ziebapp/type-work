@@ -8,6 +8,8 @@ Pomiary krojów referencyjnych i wyniki ćwiczeń z `program-treningowy.md`. Czy
 
 ## Pomiary wzorców
 
+Pomiar wzorca: `narzedzia/pomiar.py WZORZEC.otf [WZORZEC2.otf …]` (z `--ulamki` jako ułamki wysokości x); równowaga S s: `narzedzia/rownowaga.py`. Wynik wpisz do tabeli niżej z opisem rodzaju pisma, bez nazwy kroju.
+
 <!-- tabela: krój, rodzaj, wysokość x, wersalik, wydłużenia, pień minuskuły, pień wersalika, kreska pozioma, maksimum łuku, overshoot, szerokości n o H O, odsadki n o H O, kropka i, kontrast, kąt osi -->
 
 ### Rozmiar optyczny — kroje z osią rozmiaru optycznego

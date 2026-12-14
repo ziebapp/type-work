@@ -166,4 +166,4 @@ Pomiary na każdym znaku, każdy osobnym skryptem:
 | Kierunek odcinków prostych, załamania, odcinki zwinięte | obrócone ścięcia, kolizje konturu |
 | Zgodność masterów, załamania w odmianach pośrednich, sanityzacja pliku | błędy interpolacji i produkcji |
 
-Każde wskazanie obejrzyj z węzłami, zanim uznasz je za szum pomiaru. W raporcie podaj, które kontrole wykonano, z jakim wynikiem i co zostało do ręcznej oceny.
+Wszystkie te pomiary robi `narzedzia/kontrola_odmiany.py WYJŚCIOWA.otf ODMIANA.otf` (oczekiwana grubość z reguły punktu 3: osobne mnożniki dla pionów i poziomów, elementy cieńsze od kreski nominalnej w odmianie cieńszej z potęgą 0,3); ogląd we wspólnej skali z konturem wyjściowym pod spodem: `narzedzia/arkusze.py ODMIANA.otf --wzorzec WYJŚCIOWA.otf --duze`. Każde wskazanie obejrzyj z węzłami, zanim uznasz je za szum pomiaru. W raporcie podaj, które kontrole wykonano, z jakim wynikiem i co zostało do ręcznej oceny.

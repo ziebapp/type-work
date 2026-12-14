@@ -1,0 +1,9 @@
+# Wymagane
+fonttools>=4.40
+numpy
+Pillow
+# Opcjonalne: nakładki i samoprzecięcia, skład z kerningiem z pliku, odczyt UFO, walidacja OTS
+skia-pathops
+uharfbuzz
+ufoLib2
+opentype-sanitizer

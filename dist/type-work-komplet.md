@@ -31,6 +31,7 @@ Czytaj plik przed wejściem w dany etap, nie wszystkie naraz.
 | `kalibracja.md` | Na początku każdej pracy: pomiary wzorców i wnioski z ćwiczeń — mają pierwszeństwo przed zakresami startowymi |
 | `rejestr-regul.md` | Na początku każdej pracy: lista reguł dopisanych po poprawkach, od najnowszej |
 | `program-treningowy.md` | Ćwiczenia kalibracyjne, na prośbę użytkownika |
+| `narzedzia/` | Skrypty pomiarowe i próby (tabela niżej, „Narzędzia”) — uruchamiaj je zamiast pisać pomiar od nowa |
 
 ## Pętla pracy
 
@@ -38,7 +39,7 @@ Stosuj ją na każdym etapie, także przy drobnej poprawce:
 
 1. Ustal parametry (pomiar wzorca albo karta DNA).
 2. Zbuduj znak, odsadkę lub parę.
-3. Wyrenderuj próbę: znak duży z węzłami, słowa w 72 px, tekst w 16–24 px, tekst w 9–12 px; dodatkowo wersję rozmytą i negatyw. Znaki trudne (a s g S R) pokaż też obok kroju wzorcowego tego samego rodzaju, w tym samym rozmiarze. Znaki pokrewne i akcenty pokaż dodatkowo w próbie nakładkowej (`geometria-liter.md`, punkt 10).
+3. Wyrenderuj próbę: znak duży z węzłami, słowa w 72 px, tekst w 16–24 px, tekst w 9–12 px; dodatkowo wersję rozmytą i negatyw (`narzedzia/proba.py`, `narzedzia/arkusze.py --wezly`). Znaki trudne (a s g S R) pokaż też obok kroju wzorcowego tego samego rodzaju, w tym samym rozmiarze. Znaki pokrewne i akcenty pokaż dodatkowo w próbie nakładkowej (`geometria-liter.md`, punkt 10).
 4. Obejrzyj obraz i wypisz wady według listy oglądu.
 5. Popraw i wróć do 3. Kończysz, gdy lista jest pusta.
 
@@ -50,16 +51,35 @@ Wynik raportujesz dopiero po obejrzeniu próby. Jeśli nie możesz wyrenderować
 
 Zanim napiszesz, że zestaw jest sprawdzony, uruchom pomiary na **każdym** znaku i rozstrzygnij każde wskazanie: obejrzyj znak z węzłami i nie uznawaj wskazania za szum bez obejrzenia.
 
-1. **Wysokości:** najwyższy i najniższy punkt każdego znaku wobec wzorca lub odmiany wyjściowej (kropki na linii bazowej, nawiasy, wydłużenia dolne).
-2. **Znaki złożone:** litera z dodanym elementem (ogonek, cedylla, przekreślenie, ogon Q) jest punkt w punkt literą podstawową.
-3. **Grubość kreski** w każdym segmencie wobec oczekiwanej, osobno w złączach kresek (szyjka przy wcięciu).
-4. **Współliniowość:** krawędzie kreski przeciętej inną kreską leżą na jednej prostej.
-5. **Równowaga** znaków dwukondygnacyjnych (S s B 8 3 a g): położenie góry względem dołu wobec wzorców tego samego rodzaju.
-6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany.
-7. **Odstępy:** kolizje par, pary lustrzane, pokrycie listy par.
+1. **Wysokości:** najwyższy i najniższy punkt każdego znaku wobec wzorca lub odmiany wyjściowej (kropki na linii bazowej, nawiasy, wydłużenia dolne) — `kontrola_odmiany.py --tylko wysokosci`.
+2. **Znaki złożone:** litera z dodanym elementem (ogonek, cedylla, przekreślenie, ogon Q) jest punkt w punkt literą podstawową — `kontrola_odmiany.py --tylko zlozone`.
+3. **Grubość kreski** w każdym segmencie wobec oczekiwanej, osobno w złączach kresek (szyjka przy wcięciu) — `kontrola_odmiany.py --tylko grubosc`.
+4. **Współliniowość:** krawędzie kreski przeciętej inną kreską leżą na jednej prostej — `kontrola_odmiany.py --tylko wspolliniowosc`.
+5. **Równowaga** znaków dwukondygnacyjnych (S s B 8 3 a g): położenie góry względem dołu wobec wzorców tego samego rodzaju — `rownowaga.py` na projekcie i wzorcach naraz.
+6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne, skoki krzywizny, przypadkowe skosy — `kontrola_konturu.py`; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany (`kontrola_odmiany.py --tylko uchwyty,zalamania,przegiecia`).
+7. **Odstępy:** kolizje par, pary lustrzane, odsadki znaków symetrycznych, pary ciaśniejsze niż we wzorcu — `odstepy.py`.
 8. **Diakrytyka:** kierunek i kąt akcentów, położenie względem litery, znak przyłączony albo osobny zgodnie z językiem, forma karonu przy d t l L, pokrycie znaków dla zadeklarowanych języków — skryptem `narzedzia/diakrytyki.py`, potem ogląd w słowach każdego języka (`diakrytyka.md`, punkt 7).
 
+Każde wskazanie skryptu obejrzyj na arkuszu z węzłami (`arkusze.py --wezly --glify …`). Skrypt wskazuje miejsce, nie wydaje wyroku: część wskazań to zamierzone decyzje rysunku, ale tę decyzję podejmujesz po obejrzeniu, nie z góry.
+
 W raporcie podaj, które pomiary wykonano i z jakim wynikiem; czego nie zmierzono, nazwij wprost. Po znalezieniu błędu w jednym znaku przeszukaj cały zestaw pod kątem tego samego objawu, zanim zgłosisz poprawkę.
+
+## Narzędzia
+
+Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt`: fontTools, numpy, Pillow, opcjonalnie skia-pathops, uharfbuzz, ufoLib2, opentype-sanitizer). Czytają OTF, TTF i UFO, piszą po polsku, kończą się kodem 1, gdy są wskazania. Uruchamiaj je z dowolnego katalogu: `python3 <folder skilla>/narzedzia/<skrypt>.py --help`. Jeśli zadanie wymaga pomiaru, którego tu nie ma, napisz go raz jako nowy skrypt w tym folderze (procedura „Pamięć i uzupełnianie instrukcji”), zamiast liczyć go jednorazowo w rozmowie.
+
+| Skrypt | Kiedy | Co robi |
+|---|---|---|
+| `pomiar.py FONT [FONT…]` | Karta DNA, kalibracja, porównanie odmian | Wysokości, overshoot, pnie, kreska pozioma, kontrast „o”, szerokości i odsadki n o H O; `--ulamki` jako ułamek wysokości x; `--os wght=300,700` dla fontu zmiennego |
+| `proba.py FONT [--wzorzec F]` | Pętla pracy, krok 3 | Ciągi kontrolne 72 px, słowa, tekst 24–9 px, rozmycie i negatyw, wzorzec pod spodem; `--bez-kerningu` pokazuje rytm samych odsadek |
+| `arkusze.py FONT [--wzorzec F] [--wezly] [--duze]` | Ogląd przed raportem, ogląd wskazań | Wszystkie znaki we wspólnej skali, czarne wypełnienie, kontur wzorca pod spodem; z węzłami i uchwytami |
+| `kontrola_konturu.py FONT [--obrys]` | Po każdej przebudowie | Punkty skrajne, załamania, skoki krzywizny, uchwyty, przypadkowe skosy, mikroodcinki, liczba węzłów na łuk, kierunek, nakładki, OTS |
+| `kontrola_odmiany.py WYJŚCIOWA ODMIANA` | Odmiana pochodna (cieńsza, grubsza, pochylona, poprawiona) | Struktura, kierunek, wysokości, znaki złożone, grubość kreski wobec reguły odmiany, proste i skosy, współliniowość, uchwyty, załamania, przegięcia, nakładki |
+| `rownowaga.py FONT [FONT…]` | S s B 8 3 a g, uwaga „litera ucieka” | Cofnięcia góry względem dołu, stosunek szerokości, środki — na projekcie i wzorcach naraz |
+| `odstepy.py FONT [--wzorzec F] [--tabela]` | Etapy 3–4, odmiana z cudzym kerningiem | Kolizje par, pary ciaśniejsze niż we wzorcu, pary lustrzane, odsadki znaków symetrycznych |
+| `nakladka.py FONT WZÓR.png --tekst …` | Odtwarzanie kroju z grafiki | Kontur na wzorze, zgodność pola (IoU) dla każdego znaku, obraz różnic |
+| `diakrytyki.py FONT [--jezyki pl,cs]` | Znaki z akcentami | Kierunek, kąt, położenie i forma akcentów według języków, pokrycie |
+| `zbuduj.py` | Po zmianie instrukcji | Wersja jednoplikowa, paczka `.skill`, kontrola nazw i cytatów |
 
 ## Kolejność etapów
 
@@ -148,6 +168,8 @@ Wypełnij przed narysowaniem pierwszego znaku i trzymaj jako parametry w kodzie,
 - Zatwierdzonych kształtów nie poprawiasz bez prośby. Jeśli widzisz w nich problem, zgłoś go z próbą i propozycją. Znaki, które użytkownik zaakceptował, zapisz jako zamrożone: późniejsza zmiana reguły, która je rusza, musi być pokazana przed/po.
 - Decyzje stylu (karta DNA, znaki-sygnatury, plan rodziny) potwierdzasz przed masową produkcją znaków. Decyzje wykonawcze podejmujesz samodzielnie.
 - Ciągi próby układaj ze znaków, które istnieją w kroju. Jeśli zamówiony ciąg wymaga znaku spoza zestawu, zgłoś to i zaproponuj inny ciąg albo dorysowanie — nie dorysowuj znaku bez pytania i nie oddawaj próby z pustymi polami bez słowa.
+- **Poprawki rysowane przez projektanta** (kreska na obrazie, przeciągnięty brzeg, komentarz przypięty do miejsca na literze): kreska pokazuje miejsce i kierunek zmiany, nie gotowy kontur — przenieś ją na węzły istniejącego konturu, zachowując strukturę punktów, minimalną liczbę węzłów i zgodność z pozostałymi odmianami. Przeciągnięty brzeg jest kształtem docelowym tylko tej krawędzi, którą ruszono (zewnętrznej albo światła); druga zostaje. W literze symetrycznej (o O 0 8 H A V X W) zmianę z bardziej poprawionej strony przenieś lustrzanie na drugą przez oś znaku. Po wdrożeniu pokaż przed/po w tym samym widoku i tej samej skali. Znak oznaczony jako zaakceptowany jest zamrożony.
+- **Poprawka jednego miejsca a analogie.** Po zatwierdzonej poprawce znajdź w kroju miejsca o tym samym rysunku: ten sam ciąg segmentów (rodzaj i kierunek) z dwoma sąsiednimi węzłami po obu stronach, w tej samej grupie znaków (minuskuła, wersaliki, cyfry). Przenieś na nie tę samą zmianę jako **propozycje** do akceptacji, z listą znaków — nie po cichu. Projektant może uznać poprawkę za lokalną; wtedy zostaje tylko w znaku, w którym ją zrobił.
 - Raport zawiera: co zbudowano, tabelę wartości zmierzonych z pliku wynikowego, próby (pliki obrazów), wykonane kontrole z wynikami, wady pozostawione świadomie i pytania do rozstrzygnięcia.
 
 ## Warunki odbioru
@@ -347,6 +369,8 @@ Pełne reguły diakrytyki — wszystkie znaki, formy wymagane przez poszczególn
 - Węzły w punktach skrajnych w poziomie i pionie; uchwyty w tych węzłach dokładnie poziome lub pionowe.
 - Minimalna liczba węzłów: ćwiartka łuku to jeden segment. Segment nie zawiera przegięcia — w miejscu przegięcia (rdzeń S) stoi węzeł gładki z uchwytami współliniowymi.
 - Uchwyty nie krzyżują się i nie wychodzą poza punkt przecięcia stycznych. Napięcie (długość uchwytu / odległość węzła od przecięcia stycznych): koło 0,552; łuki humanistyczne 0,55–0,58; grotesk 0,58–0,66; formy kwadratowe 0,75–0,85. W całym kroju jedno napięcie dla konturów zewnętrznych pokrewnych łuków i jedno, osobno dobrane w próbie, dla wewnętrznych.
+- **Napięcie łuku jako pomiar porównawczy.** Poprowadź prostą od środka cięciwy łuku (M) do przecięcia stycznych w jego końcach (K) i zmierz, w którym miejscu tej prostej przechodzi krzywa: 0 = cięciwa (fazka), ok. 0,41 = ćwiartka koła, 1 = ostry narożnik w K. Ta miara nie zależy od liczby węzłów w łuku i pozwala porównać łuki o różnej budowie. Łuki tej samej roli (np. górne zewnętrzne łuki n h m u, łuki wewnętrzne oczek) mają w kroju zbliżone napięcie; rozrzut większy niż kilka setnych w obrębie roli to kandydat do harmonizacji.
+- **Harmonizacja po poprawce:** (1) wyrównaj krzywiznę po obu stronach węzła gładkiego między dwoma łukami, (2) wyrównaj napięcie łuków tej samej roli, (3) dopasuj uchwyty tak, by kształt został jak najbliżej poprawki projektanta. Harmonizacja nie przesuwa węzłów w punktach skrajnych ani wysokości; jej siłę można zmniejszyć, gdy zmienia rysunek bardziej, niż chce projektant. Kontrola: `narzedzia/kontrola_konturu.py --tylko krzywizna,zalamania`.
 - Proste są prostymi: bez uchwytów, dokładnie pionowe i poziome tam, gdzie mają takie być.
 - Węzły gładkie mają uchwyty współliniowe; narożniki są narożnikami świadomie.
 - Współrzędne całkowite, bez punktów zdublowanych, bez uchwytów zerowej długości, bez mikroodcinków po operacjach boolowskich — po każdym łączeniu kształtów uruchom czyszczenie i obejrzyj podgląd węzłów.
@@ -1141,7 +1165,7 @@ Pomiary na każdym znaku, każdy osobnym skryptem:
 | Kierunek odcinków prostych, załamania, odcinki zwinięte | obrócone ścięcia, kolizje konturu |
 | Zgodność masterów, załamania w odmianach pośrednich, sanityzacja pliku | błędy interpolacji i produkcji |
 
-Każde wskazanie obejrzyj z węzłami, zanim uznasz je za szum pomiaru. W raporcie podaj, które kontrole wykonano, z jakim wynikiem i co zostało do ręcznej oceny.
+Wszystkie te pomiary robi `narzedzia/kontrola_odmiany.py WYJŚCIOWA.otf ODMIANA.otf` (oczekiwana grubość z reguły punktu 3: osobne mnożniki dla pionów i poziomów, elementy cieńsze od kreski nominalnej w odmianie cieńszej z potęgą 0,3); ogląd we wspólnej skali z konturem wyjściowym pod spodem: `narzedzia/arkusze.py ODMIANA.otf --wzorzec WYJŚCIOWA.otf --duze`. Każde wskazanie obejrzyj z węzłami, zanim uznasz je za szum pomiaru. W raporcie podaj, które kontrole wykonano, z jakim wynikiem i co zostało do ręcznej oceny.
 
 ---
 
@@ -1162,6 +1186,7 @@ Interfejsy narzędzi się zmieniają. Przed użyciem funkcji lub opcji sprawdź 
 - Kierunek: w źródłach (UFO, konwencja PostScript) kontur zewnętrzny przeciwnie do ruchu wskazówek zegara, wewnętrzny zgodnie; kompilator odwraca kierunek dla TrueType. Ważna jest spójność — otwory mają kierunek przeciwny do konturu, w którym leżą.
 - Kontury zamknięte, bez samoprzecięć, bez zdublowanych węzłów, bez konturów o zerowej powierzchni.
 - Statyki: nakładki usunięte. Źródła fontu zmiennego: nakładki zachowane.
+- **Narożnik otwarty** (kontury łuku i prostej przechodzą przez siebie w narożniku zamiast spotkać się w jednym punkcie; po usunięciu nakładek daje ostry narożnik) ułatwia interpolację ostrych złączy. Jeśli otwierasz narożnik w jednym masterze, wszystkie mastery dostają tę samą strukturę punktów — w pozostałych narożnik może być otwarty minimalnie. Zamknięty ostry narożnik to jeden punkt dokładnie na przecięciu łuku z prostą. Otwarcie nie zmienia wysokości ani skrajnych punktów znaku; statyki dostają narożnik zamknięty przez usunięcie nakładek.
 - TrueType wymaga krzywych kwadratowych — konwersję zostaw kompilatorowi i sprawdź, że wszystkie mastery skonwertowały się zgodnie.
 - Znaki akcentowane jako komponenty z kotwicami; komponentów nie skaluje się ani nie odbija, jeśli można tego uniknąć.
 
@@ -1225,6 +1250,8 @@ Kod funkcji generuj z danych (klasy, pary, listy podmian), nie pisz go ręcznie 
 8. Porównanie statyków z instancjami fontu zmiennego — te same kształty i szerokości.
 9. Pomiar kontrolny: wymiary z karty DNA (pień, kreska pozioma, wysokości, overshoot) i odsadki znaków kontrolnych zmierzone z pliku wynikowego osobnym kodem, innym niż ten, który buduje znaki. Rozjazd z parametrami większy niż 1 jednostka to błąd do wyjaśnienia. Raport podaje osobno, co zbudowano i co sprawdzono pomiarem.
 
+Skrypty z `narzedzia/` pokrywają punkty 4 (`kontrola_konturu.py`, test `ots`), 6 (`proba.py` na pliku wynikowym), 7 (`odstepy.py`, `kontrola_odmiany.py` na instancjach) i 9 (`pomiar.py` — kod niezależny od budującego znaki). Statyk z instancją fontu zmiennego porównasz `kontrola_odmiany.py STATYK.otf INSTANCJA.otf` (instancję zapisz `fonttools varLib.instancer`): różnice poza nakładkami to błąd.
+
 Błąd narzędzia traktuj jako informację o pliku, nie o narzędziu: najpierw szukaj przyczyny w źródłach. Jeśli narzędzie walidacji jest niedostępne, nie pomijaj kroku po cichu — wypisz w raporcie, czego nie sprawdzono.
 
 ## 9. Układ projektu
@@ -1259,6 +1286,8 @@ Pomiary krojów referencyjnych i wyniki ćwiczeń z `program-treningowy.md`. Czy
 <!-- najwyżej dziesięć, aktualizowane po każdym treningu -->
 
 ## Pomiary wzorców
+
+Pomiar wzorca: `narzedzia/pomiar.py WZORZEC.otf [WZORZEC2.otf …]` (z `--ulamki` jako ułamki wysokości x); równowaga S s: `narzedzia/rownowaga.py`. Wynik wpisz do tabeli niżej z opisem rodzaju pisma, bez nazwy kroju.
 
 <!-- tabela: krój, rodzaj, wysokość x, wersalik, wydłużenia, pień minuskuły, pień wersalika, kreska pozioma, maksimum łuku, overshoot, szerokości n o H O, odsadki n o H O, kropka i, kontrast, kąt osi -->
 
@@ -1335,6 +1364,11 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-14 | Kontrole pomiarowe mają gotowe skrypty w `narzedzia/`; pomiaru, którego brakuje, nie liczy się jednorazowo w rozmowie, tylko dopisuje jako skrypt | `SKILL.md` narzędzia i kontrole | Pomiary z wcześniejszych prac istniały tylko w kodzie poszczególnych projektów, a skill odsyłał do nich bez narzędzi |
+| 2026-12-14 | Poprawkę rysowaną przez projektanta przenoś na węzły istniejącego konturu; ruszona tylko poprawiana krawędź; w literze symetrycznej przenieś lustrzanie; zaakceptowany znak zamrożony | `SKILL.md` praca z użytkownikiem | Przegląd i akceptacja znaków na stronie z rysowaniem, przeciąganiem brzegu i komentarzami |
+| 2026-12-14 | Zatwierdzoną poprawkę jednego miejsca proponuj w miejscach o tym samym ciągu segmentów w tej samej grupie znaków; projektant może zostawić ją lokalnie | `SKILL.md` praca z użytkownikiem | Wspólne poprawki punktów w kroju grubym, przenoszone na analogiczne łuki i narożniki |
+| 2026-12-14 | Napięcie łuku mierzone na prostej od środka cięciwy do przecięcia stycznych (0 fazka, ok. 0,41 koło, 1 narożnik); harmonizacja: krzywizna w węźle gładkim, napięcie łuków tej samej roli, potem uchwyty | `geometria-liter.md` 9 | Harmonizacja łuków po ręcznych poprawkach punktów |
+| 2026-12-14 | Narożnik otwarty dostaje tę samą strukturę punktów we wszystkich masterach; ostry narożnik zamknięty to jeden punkt na przecięciu łuku z prostą | `technika-produkcja.md` 2 | Otwieranie narożników w masterze grubym przy zachowaniu interpolacji |
 | 2026-12-08 | Przy cofaniu boku brzuszka brzeg zewnętrzny i brzeg światła przesuwają się o tyle samo; zanik zaczyna się za brzegiem światła | `geometria-liter.md` 12 | W grubych odmianach brzeg światła dostał mniejsze przesunięcie i bok brzuszka schudł o 5–10 j. |
 | 2026-12-08 | Korektę równowagi wdrażaj jako regułę z wartością docelową, nie stałym przesunięciem; po wdrożeniu zmierz z obrazu i wskaż odmiany ze starą równowagą | `geometria-liter.md` 12 | Wybrany wariant korekty S i s wymagał innego przesunięcia w każdej literze |
 | 2026-12-08 | Poprawkę gotowej litery nakładaj na wszystkie znaki z tą literą, licząc ją raz z litery podstawowej; znak budowany z gotowego znaku podstawowego ma ją już nałożoną | `odmiana-z-konturu.md` 9 | Znaki z cedyllą dostały korektę dwa razy — wykryła to kontrola znaków złożonych |
@@ -1441,3 +1475,12 @@ Znaki słów „adhesion” i „HAMBURG” plus polskie znaki, kropka, przecine
 ## Po treningu
 
 Przejrzyj `kalibracja.md` i wypisz na jej początku najwyżej dziesięć reguł, które najbardziej zmieniły twoje wyniki. To one, razem z `rejestr-regul.md`, są czytane na początku następnej pracy.
+
+---
+
+<!-- plik: narzedzia -->
+
+## Narzędzia
+
+Skrypty pomiarowe i próby leżą w repozytorium w folderze `narzedzia/` (lista i zastosowanie: część „Narzędzia” na początku tego dokumentu). Bez dostępu do plików skilla poproś użytkownika o ich uruchomienie albo o folder `narzedzia/` z repozytorium.
+
