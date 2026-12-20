@@ -236,7 +236,8 @@ class Geo:
 
 
 def spans_at(cs, pos, horizontal=True, n=48):
-    """Odcinki czerni na linii poziomej y=pos (albo pionowej x=pos), reguła parzysto-nieparzysta."""
+    """Odcinki czerni na linii poziomej y=pos (albo pionowej x=pos), reguła nonzero: nakładki konturów i pętle
+    samoprzecięć (narożniki otwarte) liczą się jako jedna czerń, nie jako przerwa."""
     xs = []
     for c in cs:
         P = np.array(flatten(c, n))
@@ -244,9 +245,19 @@ def spans_at(cs, pos, horizontal=True, n=48):
         a, b = (1, 0) if horizontal else (0, 1)
         for p, q in zip(P, Q):
             if (p[a] <= pos < q[a]) or (q[a] <= pos < p[a]):
-                xs.append(p[b] + (pos - p[a]) * (q[b] - p[b]) / (q[a] - p[a]))
+                xs.append((p[b] + (pos - p[a]) * (q[b] - p[b]) / (q[a] - p[a]), 1 if q[a] > p[a] else -1))
     xs.sort()
-    return [(xs[i], xs[i + 1]) for i in range(0, len(xs) - 1, 2)]
+    out = []; w = 0; start = None
+    for x, d in xs:
+        if w == 0:
+            start = x
+        w += d
+        if w == 0 and start is not None:
+            if out and abs(out[-1][1] - start) < 1e-6:
+                out[-1] = (out[-1][0], x)
+            elif x > start:
+                out.append((start, x))
+    return out
 
 
 # ------------------------------------------------------------------ render
@@ -264,17 +275,38 @@ def label_font(size):
         return ImageFont.load_default()
 
 
-def fill(img, cs, tf, color):
-    """Wypełnienie konturów (parzysto-nieparzyste) w obrazie RGB; tf: punkt fontu -> piksel."""
-    Image, ImageDraw, ImageChops, _, _ = _img()
-    m = Image.new('1', img.size, 0)
-    for c in cs:
-        poly = [tf(p) for p in flatten(c, 24)]
+def _raster(polys, size, rule='nonzero'):
+    """Maska bool wielokątów, liczona liczbą nawinięć na środkach pikseli (skan wierszami).
+    rule='nonzero': nawinięcie ≠ 0, jak rasteryzator TrueType i CFF — nakładki konturów i pętle samoprzecięć w jednym
+    konturze zostają pełne. rule='evenodd': nawinięcie nieparzyste — nakładki i pętle widać jako dziury (do ich
+    wykrywania, nie do oglądu kształtu)."""
+    W, H = size
+    diff = np.zeros((H, W + 1), dtype=np.int32)
+    ys = np.arange(H) + 0.5
+    for poly in polys:
         if len(poly) < 3:
             continue
-        t = Image.new('1', img.size, 0)
-        ImageDraw.Draw(t).polygon(poly, fill=1)
-        m = ImageChops.logical_xor(m, t)
+        P = np.asarray(poly, dtype=float); Q = np.roll(P, -1, axis=0)
+        for (x0, y0), (x1, y1) in zip(P, Q):
+            if y0 == y1:
+                continue
+            lo, hi = (y0, y1) if y0 < y1 else (y1, y0)
+            r0 = max(0, int(math.ceil(lo - 0.5))); r1 = min(H - 1, int(math.ceil(hi - 0.5)) - 1)
+            if r1 < r0:
+                continue
+            rows = np.arange(r0, r1 + 1)
+            xs = x0 + (ys[rows] - y0) * (x1 - x0) / (y1 - y0)
+            cols = np.clip(np.ceil(xs - 0.5).astype(int), 0, W)
+            np.add.at(diff, (rows, cols), 1 if y1 > y0 else -1)
+    wind = np.cumsum(diff, axis=1)[:, :W]
+    return (wind % 2 != 0) if rule == 'evenodd' else (wind != 0)
+
+
+def fill(img, cs, tf, color, rule='nonzero'):
+    """Wypełnienie konturów w obrazie RGB (domyślnie nonzero, patrz _raster); tf: punkt fontu -> piksel."""
+    Image, _, _, _, _ = _img()
+    polys = [[tf(p) for p in flatten(c, 24)] for c in cs]
+    m = Image.fromarray(_raster(polys, img.size, rule).astype(np.uint8) * 255).convert('1')
     img.paste(color, (0, 0), m)
 
 
@@ -299,18 +331,12 @@ def nodes(d, cs, tf, r=3):
             d.rectangle([x - r, y - r, x + r, y + r], fill=(255, 60, 0))
 
 
-def mask(cs, scale, ox, oy, size, ss=2):
-    """Maska 'L' konturów: punkt (0,0) fontu w pikselu (ox, oy), oś y w górę."""
-    Image, ImageDraw, ImageChops, _, _ = _img()
+def mask(cs, scale, ox, oy, size, ss=2, rule='nonzero'):
+    """Maska 'L' konturów: punkt (0,0) fontu w pikselu (ox, oy), oś y w górę; reguła wypełnienia jak w _raster."""
+    Image, _, _, _, _ = _img()
     W, H = size
-    m = Image.new('1', (W * ss, H * ss), 0)
-    for c in cs:
-        poly = [((ox + x * scale) * ss, (oy - y * scale) * ss) for x, y in flatten(c, 24)]
-        if len(poly) < 3:
-            continue
-        t = Image.new('1', m.size, 0)
-        ImageDraw.Draw(t).polygon(poly, fill=1)
-        m = ImageChops.logical_xor(m, t)
+    polys = [[((ox + x * scale) * ss, (oy - y * scale) * ss) for x, y in flatten(c, 24)] for c in cs]
+    m = Image.fromarray(_raster(polys, (W * ss, H * ss), rule).astype(np.uint8) * 255)
     return m.convert('L').resize((W, H), Image.LANCZOS)
 
 

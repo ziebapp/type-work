@@ -32,6 +32,10 @@ Czytaj plik przed wejściem w dany etap, nie wszystkie naraz.
 | `program-treningowy.md` | Ćwiczenia kalibracyjne, na prośbę użytkownika |
 | `narzedzia/` | Skrypty pomiarowe i próby (tabela niżej, „Narzędzia”) — uruchamiaj je zamiast pisać pomiar od nowa |
 
+## Gdzie są pliki
+
+Pełny skill leży w repozytorium GitHub `ziebapp/type-work` (gałąź `main`): wszystkie pliki z mapy wyżej, `narzedzia/` ze skryptami, `dist/type-work-komplet.md` (całość w jednym pliku) i `dist/type-work.skill` (paczka). Jeśli w kontekście masz tylko `SKILL.md`, a zadanie wymaga innego pliku albo skryptu — nie pracuj z pamięci: dołącz repozytorium do sesji tylko do odczytu (w sesji chmurowej Claude Code: dodanie repozytorium `ziebapp/type-work`, potem klon) albo pobierz `dist/type-work-komplet.md`. Skrypty uruchamiaj z klonu: `python3 <klon>/narzedzia/diakrytyki.py FONT --jezyki pl,cs`. Zmiany instrukcji zatwierdzaj w tym repozytorium tylko wtedy, gdy masz do niego prawo zapisu; w innym wypadku podaj blok „Uzupełnienie instrukcji” (niżej, „Pamięć i uzupełnianie instrukcji”).
+
 ## Pętla pracy
 
 Stosuj ją na każdym etapie, także przy drobnej poprawce:
@@ -58,6 +62,7 @@ Zanim napiszesz, że zestaw jest sprawdzony, uruchom pomiary na **każdym** znak
 6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne, skoki krzywizny, przypadkowe skosy — `kontrola_konturu.py`; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany (`kontrola_odmiany.py --tylko uchwyty,zalamania,przegiecia`).
 7. **Odstępy:** kolizje par, pary lustrzane, odsadki znaków symetrycznych, pary ciaśniejsze niż we wzorcu — `odstepy.py`.
 8. **Diakrytyka:** kierunek i kąt akcentów, położenie względem litery, znak przyłączony albo osobny zgodnie z językiem, forma karonu przy d t l L, pokrycie znaków dla zadeklarowanych języków — skryptem `narzedzia/diakrytyki.py`, potem ogląd w słowach każdego języka (`diakrytyka.md`, punkt 7).
+9. **Zakres zmian:** porównaj nową wersję z poprzednią na pełnym zestawie znaków (kontury, szerokości, kerning) — zmieniły się tylko znaki objęte zleceniem. Każda zmiana poza nim jest błędem albo zostaje nazwana w raporcie z uzasadnieniem. Zmiany położenia instancji, mastera, tabel `avar` i `fvar` wymieniasz w raporcie osobno, bo zmieniają wszystkie znaki naraz.
 
 Każde wskazanie skryptu obejrzyj na arkuszu z węzłami (`arkusze.py --wezly --glify …`). Skrypt wskazuje miejsce, nie wydaje wyroku: część wskazań to zamierzone decyzje rysunku, ale tę decyzję podejmujesz po obejrzeniu, nie z góry.
 
@@ -65,7 +70,7 @@ W raporcie podaj, które pomiary wykonano i z jakim wynikiem; czego nie zmierzon
 
 ## Narzędzia
 
-Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt`: fontTools, numpy, Pillow, opcjonalnie skia-pathops, uharfbuzz, ufoLib2, opentype-sanitizer). Czytają OTF, TTF i UFO, piszą po polsku, kończą się kodem 1, gdy są wskazania. Uruchamiaj je z dowolnego katalogu: `python3 <folder skilla>/narzedzia/<skrypt>.py --help`. Jeśli zadanie wymaga pomiaru, którego tu nie ma, napisz go raz jako nowy skrypt w tym folderze (procedura „Pamięć i uzupełnianie instrukcji”), zamiast liczyć go jednorazowo w rozmowie.
+Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt`: fontTools, numpy, Pillow, opcjonalnie skia-pathops, uharfbuzz, ufoLib2, opentype-sanitizer). Czytają OTF, TTF i UFO, piszą po polsku, kończą się kodem 1, gdy są wskazania. Uruchamiaj je z dowolnego katalogu: `python3 <folder skilla>/narzedzia/<skrypt>.py --help`. **Font zmienny** badaj na instancjach statycznych z narożników przestrzeni osi (`fontTools.varLib.instancer`; narożniki to zwykle mastery), a dodatkowo w kilku położeniach pośrednich — wady interpolacji (ogonek odstający w 600, kąt akutu) widać tylko tam. `kontrola_odmiany.py` porównuje dwie odmiany między sobą, więc nie wykryje wady, którą ma już odmiana wyjściowa (np. uskok skosu w X): tę sprawdza `kontrola_konturu.py` na każdej odmianie osobno. Podglądy (`arkusze.py`, `proba.py`) wypełniają kontury regułą nonzero, jak rasteryzator — nakładki w TTF i fontach zmiennych są pełne; biała szczelina w podglądzie to rzeczywista dziura w konturze. Jeśli zadanie wymaga pomiaru, którego tu nie ma, napisz go raz jako nowy skrypt w tym folderze (procedura „Pamięć i uzupełnianie instrukcji”), zamiast liczyć go jednorazowo w rozmowie.
 
 | Skrypt | Kiedy | Co robi |
 |---|---|---|
@@ -77,6 +82,7 @@ Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt
 | `rownowaga.py FONT [FONT…]` | S s B 8 3 a g, uwaga „litera ucieka” | Cofnięcia góry względem dołu, stosunek szerokości, środki — na projekcie i wzorcach naraz |
 | `odstepy.py FONT [--wzorzec F] [--tabela]` | Etapy 3–4, odmiana z cudzym kerningiem | Kolizje par, pary ciaśniejsze niż we wzorcu, pary lustrzane, odsadki znaków symetrycznych |
 | `nakladka.py FONT WZÓR.png --tekst …` | Odtwarzanie kroju z grafiki | Kontur na wzorze, zgodność pola (IoU) dla każdego znaku, obraz różnic |
+| `luki.py FONT [FONT…] [--tabela]` | Porównanie wersji, harmonizacja łuków, uwaga „litera krzywa” | Napięcie każdego łuku (miara niezależna od liczby węzłów), rozrzut między lustrzanymi łukami i wobec mediany fontu; symetria znaków symetrycznych i węzły bez lustrzanego odpowiednika |
 | `diakrytyki.py FONT [--jezyki pl,cs]` | Znaki z akcentami | Kierunek, kąt, położenie i forma akcentów według języków, pokrycie |
 | `zbuduj.py` | Po zmianie instrukcji | Wersja jednoplikowa, paczka `.skill`, kontrola nazw i cytatów |
 

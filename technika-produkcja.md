@@ -10,7 +10,7 @@ Interfejsy narzędzi się zmieniają. Przed użyciem funkcji lub opcji sprawdź 
 
 ## 2. Kontury
 
-- Kierunek: w źródłach (UFO, konwencja PostScript) kontur zewnętrzny przeciwnie do ruchu wskazówek zegara, wewnętrzny zgodnie; kompilator odwraca kierunek dla TrueType. Ważna jest spójność — otwory mają kierunek przeciwny do konturu, w którym leżą.
+- Kierunek: w źródłach (UFO, konwencja PostScript) kontur zewnętrzny przeciwnie do ruchu wskazówek zegara, wewnętrzny zgodnie; kompilator odwraca kierunek dla TrueType. Ważna jest spójność — otwory mają kierunek przeciwny do konturu, w którym leżą. Kierunek sprawdź skryptem na **każdym** znaku w każdym masterze (`kontrola_konturu.py --tylko kierunek`), nie na próbce. Po pogrubianiu przesunięciem z narożnikiem ostrym (mitrą) sprawdź w najgrubszym masterze pętle samoprzecięć w złączach ostrych kątów (Z z N V W): narożnik przesunięty dalej niż sąsiednie brzegi zawija kontur.
 - Kontury zamknięte, bez samoprzecięć, bez zdublowanych węzłów, bez konturów o zerowej powierzchni.
 - Statyki: nakładki usunięte. Źródła fontu zmiennego: nakładki zachowane.
 - **Narożnik otwarty** (kontury łuku i prostej przechodzą przez siebie w narożniku zamiast spotkać się w jednym punkcie; po usunięciu nakładek daje ostry narożnik) ułatwia interpolację ostrych złączy. Jeśli otwierasz narożnik w jednym masterze, wszystkie mastery dostają tę samą strukturę punktów — w pozostałych narożnik może być otwarty minimalnie. Zamknięty ostry narożnik to jeden punkt dokładnie na przecięciu łuku z prostą. Otwarcie nie zmienia wysokości ani skrajnych punktów znaku; statyki dostają narożnik zamknięty przez usunięcie nakładek.
@@ -23,7 +23,7 @@ Trzy zestawy muszą dawać tę samą interlinię na wszystkich systemach:
 
 - `hhea` ascender / descender / lineGap — macOS, iOS.
 - `OS/2` sTypoAscender / sTypoDescender / sTypoLineGap — z ustawionym bitem USE_TYPO_METRICS (fsSelection, bit 7).
-- `OS/2` usWinAscent / usWinDescent — obszar obcinania w Windows; muszą obejmować najwyższy i najniższy znak z akcentami (Ż, Ś, Ć, Ą, Ę), inaczej akcenty będą obcinane.
+- `OS/2` usWinAscent / usWinDescent — obszar obcinania w Windows; muszą obejmować najwyższy i najniższy znak z akcentami (Ż, Ś, Ć, Ą, Ę), inaczej akcenty będą obcinane. Obcinanie dotyczy też znaków bez akcentów: wydłużenia dolne (p q g j y), nawiasy, ukośnik i znaki matematyczne sprawdź w odmianie najcieńszej i najgrubszej, bo w każdej mogą sięgać najniżej.
 
 Reguły: wartości identyczne we wszystkich odmianach rodziny; suma hhea równa sumie typo; xHeight i capHeight wpisane w OS/2. Najwyższe polskie wersaliki z kreską sprawdź na próbie z ciasną interlinią.
 
@@ -75,6 +75,7 @@ Kod funkcji generuj z danych (klasy, pary, listy podmian), nie pisz go ręcznie 
 6. Próba wyrenderowana **z plików wynikowych** (nie ze źródeł): OTF, TTF, WOFF2, font zmienny w kilku położeniach osi.
 7. Kontrola kolizji kerningu i załamań w instancjach.
 8. Porównanie statyków z instancjami fontu zmiennego — te same kształty i szerokości.
+   Font zmienny dodatkowo: najwyższy i najniższy punkt wszystkich znaków **we wszystkich narożnikach przestrzeni osi** (nie tylko w masterze domyślnym) mieści się w `usWinAscent`/`usWinDescent` i w `hhea`; tabela `STAT` ma wartości osi dla każdej instancji nazwanej; tabela `gasp` jest obecna. Akcent nad wersalikiem w odmianie najgrubszej i najszerszej przekracza metryki najczęściej.
 9. Pomiar kontrolny: wymiary z karty DNA (pień, kreska pozioma, wysokości, overshoot) i odsadki znaków kontrolnych zmierzone z pliku wynikowego osobnym kodem, innym niż ten, który buduje znaki. Rozjazd z parametrami większy niż 1 jednostka to błąd do wyjaśnienia. Raport podaje osobno, co zbudowano i co sprawdzono pomiarem.
 
 Skrypty z `narzedzia/` pokrywają punkty 4 (`kontrola_konturu.py`, test `ots`), 6 (`proba.py` na pliku wynikowym), 7 (`odstepy.py`, `kontrola_odmiany.py` na instancjach) i 9 (`pomiar.py` — kod niezależny od budującego znaki). Statyk z instancją fontu zmiennego porównasz `kontrola_odmiany.py STATYK.otf INSTANCJA.otf` (instancję zapisz `fonttools varLib.instancer`): różnice poza nakładkami to błąd.

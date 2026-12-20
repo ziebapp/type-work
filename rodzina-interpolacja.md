@@ -100,6 +100,7 @@ Węzły gładkie o skośnych uchwytach (rdzeń S, przejścia w a, g, ogonki) spr
 ## 8. Oś szerokości
 
 - Wąska odmiana to nie ścisk w poziomie: skalowanie pocienia pnie i zostawia poziome bez zmian, więc grubości trzeba przywrócić. Łuki prostują się po bokach (forma stadionu), złącza są głębsze, odsadki ciaśniejsze.
+- To samo dotyczy pojedynczego znaku dopasowywanego do węższej proporcji (cyfra wzięta z innej wersji, znak przeniesiony z innej szerokości): skalowanie w poziomie ×s pocienia piony ×s, a poziome zostawia. Zwęż szkielet, a grubość odtwórz przesunięciem brzegów osobno w poziomie i w pionie. Test: grubość łuku mierzona promieniowo co 15° wobec znaku pokrewnego (5 wobec 3, 2 wobec 3, b wobec d) zgodna w ±3%, bok pionowy łuku nie cieńszy od poziomego. Przykład: cyfra zwężona ×0,785 miała bok 80 przy dole 94; po przesunięciu brzegów 91 przy 80, jak w pokrewnej cyfrze.
 - Szeroka odmiana: łuki zostają okrągłe i spłaszczają się u góry i dołu, kreski poziome mogą być nieco grubsze, odsadki luźniejsze.
 - W krojach modułowych czyste rozciągnięcie bywa decyzją stylu — wtedy zapisz ją w karcie DNA i mimo to chroń grubości pni.
 

@@ -33,6 +33,10 @@ Czytaj plik przed wejściem w dany etap, nie wszystkie naraz.
 | `program-treningowy.md` | Ćwiczenia kalibracyjne, na prośbę użytkownika |
 | `narzedzia/` | Skrypty pomiarowe i próby (tabela niżej, „Narzędzia”) — uruchamiaj je zamiast pisać pomiar od nowa |
 
+## Gdzie są pliki
+
+Pełny skill leży w repozytorium GitHub `ziebapp/type-work` (gałąź `main`): wszystkie pliki z mapy wyżej, `narzedzia/` ze skryptami, `dist/type-work-komplet.md` (całość w jednym pliku) i `dist/type-work.skill` (paczka). Jeśli w kontekście masz tylko `SKILL.md`, a zadanie wymaga innego pliku albo skryptu — nie pracuj z pamięci: dołącz repozytorium do sesji tylko do odczytu (w sesji chmurowej Claude Code: dodanie repozytorium `ziebapp/type-work`, potem klon) albo pobierz `dist/type-work-komplet.md`. Skrypty uruchamiaj z klonu: `python3 <klon>/narzedzia/diakrytyki.py FONT --jezyki pl,cs`. Zmiany instrukcji zatwierdzaj w tym repozytorium tylko wtedy, gdy masz do niego prawo zapisu; w innym wypadku podaj blok „Uzupełnienie instrukcji” (niżej, „Pamięć i uzupełnianie instrukcji”).
+
 ## Pętla pracy
 
 Stosuj ją na każdym etapie, także przy drobnej poprawce:
@@ -59,6 +63,7 @@ Zanim napiszesz, że zestaw jest sprawdzony, uruchom pomiary na **każdym** znak
 6. **Jakość krzywych:** uchwyty zwinięte, przegięcia, załamania w węzłach gładkich, punkty skrajne, skoki krzywizny, przypadkowe skosy — `kontrola_konturu.py`; w odmianie pochodnej także proporcje uchwytów wobec odmiany wyjściowej — uchwyt wyraźnie krótszy daje łuk, który wygląda na złamany (`kontrola_odmiany.py --tylko uchwyty,zalamania,przegiecia`).
 7. **Odstępy:** kolizje par, pary lustrzane, odsadki znaków symetrycznych, pary ciaśniejsze niż we wzorcu — `odstepy.py`.
 8. **Diakrytyka:** kierunek i kąt akcentów, położenie względem litery, znak przyłączony albo osobny zgodnie z językiem, forma karonu przy d t l L, pokrycie znaków dla zadeklarowanych języków — skryptem `narzedzia/diakrytyki.py`, potem ogląd w słowach każdego języka (`diakrytyka.md`, punkt 7).
+9. **Zakres zmian:** porównaj nową wersję z poprzednią na pełnym zestawie znaków (kontury, szerokości, kerning) — zmieniły się tylko znaki objęte zleceniem. Każda zmiana poza nim jest błędem albo zostaje nazwana w raporcie z uzasadnieniem. Zmiany położenia instancji, mastera, tabel `avar` i `fvar` wymieniasz w raporcie osobno, bo zmieniają wszystkie znaki naraz.
 
 Każde wskazanie skryptu obejrzyj na arkuszu z węzłami (`arkusze.py --wezly --glify …`). Skrypt wskazuje miejsce, nie wydaje wyroku: część wskazań to zamierzone decyzje rysunku, ale tę decyzję podejmujesz po obejrzeniu, nie z góry.
 
@@ -66,7 +71,7 @@ W raporcie podaj, które pomiary wykonano i z jakim wynikiem; czego nie zmierzon
 
 ## Narzędzia
 
-Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt`: fontTools, numpy, Pillow, opcjonalnie skia-pathops, uharfbuzz, ufoLib2, opentype-sanitizer). Czytają OTF, TTF i UFO, piszą po polsku, kończą się kodem 1, gdy są wskazania. Uruchamiaj je z dowolnego katalogu: `python3 <folder skilla>/narzedzia/<skrypt>.py --help`. Jeśli zadanie wymaga pomiaru, którego tu nie ma, napisz go raz jako nowy skrypt w tym folderze (procedura „Pamięć i uzupełnianie instrukcji”), zamiast liczyć go jednorazowo w rozmowie.
+Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt`: fontTools, numpy, Pillow, opcjonalnie skia-pathops, uharfbuzz, ufoLib2, opentype-sanitizer). Czytają OTF, TTF i UFO, piszą po polsku, kończą się kodem 1, gdy są wskazania. Uruchamiaj je z dowolnego katalogu: `python3 <folder skilla>/narzedzia/<skrypt>.py --help`. **Font zmienny** badaj na instancjach statycznych z narożników przestrzeni osi (`fontTools.varLib.instancer`; narożniki to zwykle mastery), a dodatkowo w kilku położeniach pośrednich — wady interpolacji (ogonek odstający w 600, kąt akutu) widać tylko tam. `kontrola_odmiany.py` porównuje dwie odmiany między sobą, więc nie wykryje wady, którą ma już odmiana wyjściowa (np. uskok skosu w X): tę sprawdza `kontrola_konturu.py` na każdej odmianie osobno. Podglądy (`arkusze.py`, `proba.py`) wypełniają kontury regułą nonzero, jak rasteryzator — nakładki w TTF i fontach zmiennych są pełne; biała szczelina w podglądzie to rzeczywista dziura w konturze. Jeśli zadanie wymaga pomiaru, którego tu nie ma, napisz go raz jako nowy skrypt w tym folderze (procedura „Pamięć i uzupełnianie instrukcji”), zamiast liczyć go jednorazowo w rozmowie.
 
 | Skrypt | Kiedy | Co robi |
 |---|---|---|
@@ -78,6 +83,7 @@ Skrypty leżą w `narzedzia/` (Python 3; wymagania w `narzedzia/requirements.txt
 | `rownowaga.py FONT [FONT…]` | S s B 8 3 a g, uwaga „litera ucieka” | Cofnięcia góry względem dołu, stosunek szerokości, środki — na projekcie i wzorcach naraz |
 | `odstepy.py FONT [--wzorzec F] [--tabela]` | Etapy 3–4, odmiana z cudzym kerningiem | Kolizje par, pary ciaśniejsze niż we wzorcu, pary lustrzane, odsadki znaków symetrycznych |
 | `nakladka.py FONT WZÓR.png --tekst …` | Odtwarzanie kroju z grafiki | Kontur na wzorze, zgodność pola (IoU) dla każdego znaku, obraz różnic |
+| `luki.py FONT [FONT…] [--tabela]` | Porównanie wersji, harmonizacja łuków, uwaga „litera krzywa” | Napięcie każdego łuku (miara niezależna od liczby węzłów), rozrzut między lustrzanymi łukami i wobec mediany fontu; symetria znaków symetrycznych i węzły bez lustrzanego odpowiednika |
 | `diakrytyki.py FONT [--jezyki pl,cs]` | Znaki z akcentami | Kierunek, kąt, położenie i forma akcentów według języków, pokrycie |
 | `zbuduj.py` | Po zmianie instrukcji | Wersja jednoplikowa, paczka `.skill`, kontrola nazw i cytatów |
 
@@ -372,6 +378,7 @@ Pełne reguły diakrytyki — wszystkie znaki, formy wymagane przez poszczególn
 - **Napięcie łuku jako pomiar porównawczy.** Poprowadź prostą od środka cięciwy łuku (M) do przecięcia stycznych w jego końcach (K) i zmierz, w którym miejscu tej prostej przechodzi krzywa: 0 = cięciwa (fazka), ok. 0,41 = ćwiartka koła, 1 = ostry narożnik w K. Ta miara nie zależy od liczby węzłów w łuku i pozwala porównać łuki o różnej budowie. Łuki tej samej roli (np. górne zewnętrzne łuki n h m u, łuki wewnętrzne oczek) mają w kroju zbliżone napięcie; rozrzut większy niż kilka setnych w obrębie roli to kandydat do harmonizacji.
 - **Harmonizacja po poprawce:** (1) wyrównaj krzywiznę po obu stronach węzła gładkiego między dwoma łukami, (2) wyrównaj napięcie łuków tej samej roli, (3) dopasuj uchwyty tak, by kształt został jak najbliżej poprawki projektanta. Harmonizacja nie przesuwa węzłów w punktach skrajnych ani wysokości; jej siłę można zmniejszyć, gdy zmienia rysunek bardziej, niż chce projektant. Kontrola: `narzedzia/kontrola_konturu.py --tylko krzywizna,zalamania`.
 - Proste są prostymi: bez uchwytów, dokładnie pionowe i poziome tam, gdzie mają takie być.
+- **Ciągłość krawędzi przez linie stref.** Krawędź pnia lub boku, która przechodzi przez linię bazową, wysokość x albo wysokość wersalika (węzeł stoi tuż przy linii, ±2% wysokości x), biegnie dalej bez uskoku. Test: przesunięcie poziome krawędzi powyżej i poniżej takiego węzła ≤ 3 j. (UPM 1000); większe to schodek widoczny w dużym rozmiarze, zwykle po przesunięciu jednego węzła przy dopasowaniu wysokości.
 - Węzły gładkie mają uchwyty współliniowe; narożniki są narożnikami świadomie.
 - Współrzędne całkowite, bez punktów zdublowanych, bez uchwytów zerowej długości, bez mikroodcinków po operacjach boolowskich — po każdym łączeniu kształtów uruchom czyszczenie i obejrzyj podgląd węzłów.
 - Punkt startowy konturu w powtarzalnym miejscu (np. lewy dolny węzeł) — to warunek interpolacji.
@@ -440,9 +447,9 @@ Czytaj ten plik, gdy rysujesz albo poprawiasz znaki z akcentami, gdy rozszerzasz
 
 - **Forma według języka.** Ten sam kod bywa rysowany różnie (ş z cedyllą w tureckim, ș z przecinkiem w rumuńskim; karon nad „č”, pionowy znak przy „ď”). Ustal listę języków w karcie DNA i dla każdego przejdź punkt 5.
 - **Akcent należy do litery.** Stoi w jej osi optycznej, nie w środku pudełka: nad „D” i „R” oś leży na lewo od środka, nad „c” lekko na prawo. Ma jej szarość (kreska akcentu 80–90% kreski litery) i jej język form (zakończenia cięte tak jak w literach).
-- **Jeden kąt, jedna strefa.** Akcenty tego samego rodzaju mają ten sam kąt nad wszystkimi literami tej samej wysokości i stoją w jednej strefie o stałych granicach. Rozrzut kąta akutu większy niż kilka stopni to błąd.
+- **Jeden kąt, jedna strefa.** Akcenty tego samego rodzaju mają ten sam kąt nad wszystkimi literami tej samej wysokości i stoją w jednej strefie o stałych granicach. Rozrzut kąta akutu większy niż kilka stopni to błąd. **Kąt jest stały także w osiach rodziny:** akut, grawis, podwójny akut i każdy akcent skośny mają w najcieńszej i najgrubszej instancji (i w narożnikach osi szerokości) ten sam kąt ±3°. Różne kąty w masterach dają w instancjach pośrednich akcent, który obraca się razem z grubością (przykład: 53° → 43°). Test: `diakrytyki.py` na instancjach z narożników osi, porównanie kątów.
 - **Wersaliki mają własne akcenty**: bardziej płaskie, bliżej litery, żeby zmieścić się w interlinii — ale nie tak inne, żeby wyglądały na inny znak. Sprawdź najwyższy znak z akcentem (wersalik z kółkiem, akutem, podwójnym akutem; „ĺ”) wobec obszaru obcinania w metrykach: akcent wystający ponad ten obszar jest ucinany w części programów.
-- **Odstęp od litery** jest stały w obrębie rodzaju akcentu i nie mniejszy niż ok. jedna szósta grubości pnia; w zmierzonych krojach tekstowych minuskuła ma 45–80 jednostek (UPM 1000).
+- **Odstęp od litery** jest stały w obrębie rodzaju akcentu i nie mniejszy niż ok. jedna szósta grubości pnia; w zmierzonych krojach tekstowych minuskuła ma 45–80 jednostek (UPM 1000). **Odstęp nie rośnie z grubością:** w odmianie najgrubszej jest równy albo mniejszy niż w najcieńszej, bo akcent i litera pogrubiają się na zewnątrz i biel między nimi optycznie rośnie. Akcent pogrubiaj w górę i na boki, nie w stronę litery. Test: odległość dołu akcentu od góry litery w najcieńszej i najgrubszej instancji dla każdego rodzaju akcentu; wartość w grubej większa niż w cienkiej to błąd.
 - **Buduj z komponentów i kotwic**, a formę przyłączoną (ogonek, cedylla) rysuj dla konkretnej litery: połączenie z „a” jest inne niż z „e”.
 - **Oceniaj w słowach danego języka**, w rozmiarze tekstowym i przy ciasnej interlinii. Ciągi próby są w punkcie 7.
 
@@ -470,8 +477,10 @@ Czytaj ten plik, gdy rysujesz albo poprawiasz znaki z akcentami, gdy rozszerzasz
 |---|---|---|---|
 | Ogonek (ą ę į ų) | Przyłączony; wychodzi płynnie z litery, schodzi w lewo w dół i **otwiera się w prawo** (koniec skierowany w prawo) | W „ą” z prawej stopy pnia; w „ę” z dolnego łuku przy jego prawej części; w „Ą” z prawej nogi; w „Ę” z końca dolnego ramienia. Nasada w 50–70% szerokości „ę” i 60–90% szerokości „ą” | Nie jest odbitą cedyllą ani doklejonym przecinkiem. Nie wysuwa się wyraźnie poza prawą krawędź znaku i nie schodzi poniżej wydłużeń dolnych. Litera pod ogonkiem jest identyczna z literą bez ogonka |
 | Cedylla (ç ş) | Przyłączona; krótka szyjka w dół i haczyk **otwarty w lewo** (jak dół cyfry 5) | Pod środkiem litery albo lekko na prawo od niego | Kierunek przeciwny niż w ogonku. Wariant odłączony w formie przecinka jest dopuszczalny tylko tam, gdzie język go oczekuje |
-| Przecinek pod literą (ș ț, ģ ķ ļ ņ) | **Osobny** znak w kształcie małego przecinka | Pod środkiem litery; pod „ț” pod pniem i łukiem stopy | Nie może być przyłączony ani mieć kształtu cedylli. Małe „ģ” ma przecinek obrócony o 180° **nad** literą, bo dół zajmuje wydłużenie |
+| Przecinek pod literą (ș ț, ģ ķ ļ ņ) | **Osobny** znak w kształcie małego przecinka | Pod środkiem litery; pod „ț” pod pniem i łukiem stopy | Nie może być przyłączony ani mieć kształtu cedylli. Ma **budowę przecinka interpunkcyjnego tego kroju** (główka i zwężający się ogon), zmniejszoną; krótka kreska w kształcie akutu to błąd. Test: `ȘșȚț ķļņ` obok przecinka w tekście, w najcieńszej i najgrubszej odmianie. Małe „ģ” ma przecinek obrócony o 180° **nad** literą, bo dół zajmuje wydłużenie |
 | Kropka pod literą | Kropka z „i” | W osi | Odstęp od litery jak nad „i” |
+
+**Ogonek w odmianach grubych przylega do nogi.** W odmianach od półgrubej wzwyż prawy górny punkt nasady ogonka leży na prawej krawędzi nogi lub pnia na linii bazowej (ą ų Ą Ų; w „ę” na krawędzi łuku), tak że ogonek licuje się z literą i nie wystaje w bok. Test: różnica x między prawym górnym punktem nasady a prawą krawędzią nogi w każdym masterze 0 ±1 j.; potem w instancjach pośrednich (np. 600 i 700 przy masterach 400 i 800), bo różne położenie nasady w masterach daje w nich wystającą albo cofniętą krawędź — wtedy wyrównaj nasadę w obu masterach albo dodaj master pośredni.
 
 W językach rdzennych Ameryki Północnej ogonek stoi pod **środkiem** litery; w polskim i litewskim wychodzi z prawej części znaku. Jeden krój może potrzebować obu form.
 
@@ -730,9 +739,11 @@ Pracuj blokami, od największych dziur. Po każdym bloku próba.
 
 Skrypt: `narzedzia/odstepy.py FONT [--wzorzec F]` — kolizje, pary ciaśniejsze niż we wzorcu, lustra, akcenty w klasach, odsadki znaków symetrycznych.
 
-- **Kolizje:** dla wszystkich par z kerningiem i dla par z listy kolizji policz najmniejszą odległość konturów — zero lub ujemna to błąd.
+- **Kolizje:** dla wszystkich par z kerningiem i dla par z listy kolizji policz najmniejszą odległość konturów — zero lub ujemna to błąd. **Za blisko to też kolizja:** odległość poniżej ok. 0,22 grubości pnia + 8 j. (UPM 1000) czyta się w druku i na ekranie jak styk, choć kontury się nie nakładają. Kontrola, która liczy tylko nachodzenie konturów, przepuszcza pary odległe o 0–2 j. Sprawdzaj we wszystkich narożnikach przestrzeni osi — najwięcej takich par daje odmiana najgrubsza i najwęższa.
+- **Wartości poza skalą:** kerning (dodatni albo ujemny) większy niż połowa szerokości węższego znaku pary to błąd automatu — zwykle rozsuwania kolizji bez limitu (przykład: +577 i +309 j. w parach z „j”), nie korekta optyczna. Test: lista par z |k| > 0,5 × min(szerokość) po każdym przeliczeniu kerningu; każdą obejrzyj.
 - **Symetria:** pary lustrzane mają zgodne wartości.
 - **Pokrycie:** każda para z listy w punkcie 8 została obejrzana (ma wartość albo świadome zero).
+- **Pary klasyczne po kerningu automatycznym:** po każdym przeliczeniu kerningu (metodą pola, z narzędzia, z klas) sprawdź stałą listę: `P. P, T. T, V. Y. W. F.` `AV AW AY AT VA WA YA LT LY` `Wa Wo Va Vo Ya Yo Ta To Te Fo Fa Pa Po`. Zero w tej grupie to błąd, nie świadoma decyzja — metoda pola gubi te pary (punkt 10, nawis). Pary podobne mają wartości tego samego rzędu (AV, AW, AY różnią się najwyżej o połowę). Próba w 72 px w najcieńszej i najgrubszej odmianie.
 - **Rozkład:** histogram wartości; pojedyncze skrajne wartości obejrzyj osobno.
 - **Tekst:** akapit polski, akapit angielski, lista nazw własnych, wersaliki, liczby z jednostkami — w rozmiarze tekstowym i tytułowym.
 - **Kerning w pliku wynikowym:** kerning jest częścią eksportowanego fontu, nie ustawieniem programu. Złóż próbę silnikiem tekstowym z funkcją kerningu włączoną i wyłączoną, przy wyłączonym kerningu optycznym aplikacji, i porównaj. Osobno sprawdź parę klasową i jej wyjątek — tak wykrywa się pominięcie wyjątku albo podwójne naliczenie korekty. W foncie zmiennym wartości mają się zmieniać między masterami; statyk dostaje wartości swojej instancji.
@@ -862,6 +873,7 @@ Węzły gładkie o skośnych uchwytach (rdzeń S, przejścia w a, g, ogonki) spr
 ## 8. Oś szerokości
 
 - Wąska odmiana to nie ścisk w poziomie: skalowanie pocienia pnie i zostawia poziome bez zmian, więc grubości trzeba przywrócić. Łuki prostują się po bokach (forma stadionu), złącza są głębsze, odsadki ciaśniejsze.
+- To samo dotyczy pojedynczego znaku dopasowywanego do węższej proporcji (cyfra wzięta z innej wersji, znak przeniesiony z innej szerokości): skalowanie w poziomie ×s pocienia piony ×s, a poziome zostawia. Zwęż szkielet, a grubość odtwórz przesunięciem brzegów osobno w poziomie i w pionie. Test: grubość łuku mierzona promieniowo co 15° wobec znaku pokrewnego (5 wobec 3, 2 wobec 3, b wobec d) zgodna w ±3%, bok pionowy łuku nie cieńszy od poziomego. Przykład: cyfra zwężona ×0,785 miała bok 80 przy dole 94; po przesunięciu brzegów 91 przy 80, jak w pokrewnej cyfrze.
 - Szeroka odmiana: łuki zostają okrągłe i spłaszczają się u góry i dołu, kreski poziome mogą być nieco grubsze, odsadki luźniejsze.
 - W krojach modułowych czyste rozciągnięcie bywa decyzją stylu — wtedy zapisz ją w karcie DNA i mimo to chroń grubości pni.
 
@@ -1112,6 +1124,7 @@ Dlaczego: znak liczony jako osobny kontur rozjeżdża się z literą. Promienie 
 ## 8. Kreski proste, zbieżne i przecinające się
 
 - Kreski zbieżne (V, W, nogi A, skosy o brzegach odchylonych o 1–3°): odległość do przeciwległego brzegu mierz wzdłuż normalnej w punkcie pomiaru, nie do końca tamtej prostej, i daj odcinkowi osobne przesunięcie na każdym końcu (lekki obrót) — zbieżność maleje wtedy razem z grubością. Samo przesunięcie zostawia zbieżność w jednostkach (przykład: W 166–197 → po przesunięciu 62–98, po obrocie 66–81). Dokładny pion i poziom nie obracają się nigdy.
+- **Korekta grubości przesuwa prostą równolegle.** Każda poprawka koloru lub grubości (także ręczna, w znaku już gotowym) przesuwa oba węzły odcinka prostego o ten sam wektor wzdłuż jego normalnej, a uchwyty sąsiednich krzywych jadą razem ze swoimi węzłami. Piony zostają pionami, poziomy poziomami, skosy zachowują kąt. Test: porównaj kąty wszystkich odcinków dłuższych niż ok. 8% UPM przed i po poprawce — odcinek, który był dokładnym pionem lub poziomem (odchylenie ≤ 0,15°), a po poprawce ma 0,15–20°, to błąd (`kontrola_odmiany.py --tylko proste`).
 - Odcinki, które w odmianie wyjściowej leżą na jednej prostej (brzeg kreski przeciętej inną: ogon Q, przekreślenia), po zmianie grubości sprawdź: każdy fragment dostaje własne przesunięcie i krawędź się łamie (o kilka jednostek, widocznie). Krótszy fragment sprowadź na prostą dłuższego, przesuwając jego końce po sąsiednich krawędziach.
 - Odcinek skurczony do zera psuje zgodność masterów (zapis konturów sześciennych usuwa odcinki zerowe i skleja współliniowe): zostaw mu 1 jednostkę, a mastery do interpolacji zapisuj w formacie źródłowym albo bez optymalizacji.
 
@@ -1191,7 +1204,7 @@ Interfejsy narzędzi się zmieniają. Przed użyciem funkcji lub opcji sprawdź 
 
 ## 2. Kontury
 
-- Kierunek: w źródłach (UFO, konwencja PostScript) kontur zewnętrzny przeciwnie do ruchu wskazówek zegara, wewnętrzny zgodnie; kompilator odwraca kierunek dla TrueType. Ważna jest spójność — otwory mają kierunek przeciwny do konturu, w którym leżą.
+- Kierunek: w źródłach (UFO, konwencja PostScript) kontur zewnętrzny przeciwnie do ruchu wskazówek zegara, wewnętrzny zgodnie; kompilator odwraca kierunek dla TrueType. Ważna jest spójność — otwory mają kierunek przeciwny do konturu, w którym leżą. Kierunek sprawdź skryptem na **każdym** znaku w każdym masterze (`kontrola_konturu.py --tylko kierunek`), nie na próbce. Po pogrubianiu przesunięciem z narożnikiem ostrym (mitrą) sprawdź w najgrubszym masterze pętle samoprzecięć w złączach ostrych kątów (Z z N V W): narożnik przesunięty dalej niż sąsiednie brzegi zawija kontur.
 - Kontury zamknięte, bez samoprzecięć, bez zdublowanych węzłów, bez konturów o zerowej powierzchni.
 - Statyki: nakładki usunięte. Źródła fontu zmiennego: nakładki zachowane.
 - **Narożnik otwarty** (kontury łuku i prostej przechodzą przez siebie w narożniku zamiast spotkać się w jednym punkcie; po usunięciu nakładek daje ostry narożnik) ułatwia interpolację ostrych złączy. Jeśli otwierasz narożnik w jednym masterze, wszystkie mastery dostają tę samą strukturę punktów — w pozostałych narożnik może być otwarty minimalnie. Zamknięty ostry narożnik to jeden punkt dokładnie na przecięciu łuku z prostą. Otwarcie nie zmienia wysokości ani skrajnych punktów znaku; statyki dostają narożnik zamknięty przez usunięcie nakładek.
@@ -1204,7 +1217,7 @@ Trzy zestawy muszą dawać tę samą interlinię na wszystkich systemach:
 
 - `hhea` ascender / descender / lineGap — macOS, iOS.
 - `OS/2` sTypoAscender / sTypoDescender / sTypoLineGap — z ustawionym bitem USE_TYPO_METRICS (fsSelection, bit 7).
-- `OS/2` usWinAscent / usWinDescent — obszar obcinania w Windows; muszą obejmować najwyższy i najniższy znak z akcentami (Ż, Ś, Ć, Ą, Ę), inaczej akcenty będą obcinane.
+- `OS/2` usWinAscent / usWinDescent — obszar obcinania w Windows; muszą obejmować najwyższy i najniższy znak z akcentami (Ż, Ś, Ć, Ą, Ę), inaczej akcenty będą obcinane. Obcinanie dotyczy też znaków bez akcentów: wydłużenia dolne (p q g j y), nawiasy, ukośnik i znaki matematyczne sprawdź w odmianie najcieńszej i najgrubszej, bo w każdej mogą sięgać najniżej.
 
 Reguły: wartości identyczne we wszystkich odmianach rodziny; suma hhea równa sumie typo; xHeight i capHeight wpisane w OS/2. Najwyższe polskie wersaliki z kreską sprawdź na próbie z ciasną interlinią.
 
@@ -1256,6 +1269,7 @@ Kod funkcji generuj z danych (klasy, pary, listy podmian), nie pisz go ręcznie 
 6. Próba wyrenderowana **z plików wynikowych** (nie ze źródeł): OTF, TTF, WOFF2, font zmienny w kilku położeniach osi.
 7. Kontrola kolizji kerningu i załamań w instancjach.
 8. Porównanie statyków z instancjami fontu zmiennego — te same kształty i szerokości.
+   Font zmienny dodatkowo: najwyższy i najniższy punkt wszystkich znaków **we wszystkich narożnikach przestrzeni osi** (nie tylko w masterze domyślnym) mieści się w `usWinAscent`/`usWinDescent` i w `hhea`; tabela `STAT` ma wartości osi dla każdej instancji nazwanej; tabela `gasp` jest obecna. Akcent nad wersalikiem w odmianie najgrubszej i najszerszej przekracza metryki najczęściej.
 9. Pomiar kontrolny: wymiary z karty DNA (pień, kreska pozioma, wysokości, overshoot) i odsadki znaków kontrolnych zmierzone z pliku wynikowego osobnym kodem, innym niż ten, który buduje znaki. Rozjazd z parametrami większy niż 1 jednostka to błąd do wyjaśnienia. Raport podaje osobno, co zbudowano i co sprawdzono pomiarem.
 
 Skrypty z `narzedzia/` pokrywają punkty 4 (`kontrola_konturu.py`, test `ots`), 6 (`proba.py` na pliku wynikowym), 7 (`odstepy.py`, `kontrola_odmiany.py` na instancjach) i 9 (`pomiar.py` — kod niezależny od budującego znaki). Statyk z instancją fontu zmiennego porównasz `kontrola_odmiany.py STATYK.otf INSTANCJA.otf` (instancję zapisz `fonttools varLib.instancer`): różnice poza nakładkami to błąd.
@@ -1373,6 +1387,22 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
 | 2026-12-20 | Napis w polu o skośnych końcach pochyla się w tę samą stronę i o ten sam kąt co końce pola; przy końcach „\” daje się pochylenie wsteczne albo odbija pole | `rodzina-interpolacja.md` 9 | Litery pochylone w przód w ramionach emblematu ściętych w drugą stronę wyglądały na odwrócone |
+| 2026-12-14 | Napięcie łuków i symetrię węzłów mierzy `luki.py`; przy porównaniu wersji podaj medianę napięcia zewnętrznego i wewnętrznego obu wersji oraz głębokość wcięć w złączach | `SKILL.md` narzędzia, `narzedzia/luki.py` | Przebudowana wersja kroju miała wszystkie łuki zewnętrzne okrąglejsze (0,59 → 0,53) przy niezmienionych wewnętrznych, a ogląd arkusza tego nie pokazał |
+| 2026-12-14 | Kolizją jest też zbliżenie poniżej ok. 0,22 pnia + 8 j., nie tylko nachodzenie konturów; sprawdzane we wszystkich narożnikach osi | `odsadki-kerning.md` 11 | Kontrola „0 styków” przepuściła kilkadziesiąt par oddalonych o 0–2 j. w odmianach skrajnych |
+| 2026-12-14 | Kerning większy niż połowa szerokości węższego znaku pary to błąd automatu | `odsadki-kerning.md` 11 | Automat rozsuwający kolizje dał +577 i +309 j. w parach z „j” |
+| 2026-12-14 | Kąt akcentów skośnych stały w osiach rodziny ±3° | `diakrytyka.md` 1 | Kąt akutu zmieniał się w osi grubości z 53° do 43° |
+| 2026-12-14 | Obcinanie przez metryki sprawdzane też dla znaków bez akcentów (wydłużenia dolne, nawiasy) w odmianie najcieńszej i najgrubszej | `technika-produkcja.md` 3 | p, q i nawiasy wychodziły poniżej obszaru obcinania już w odmianie najcieńszej |
+| 2026-12-14 | Kierunek konturów sprawdzany na każdym znaku w każdym masterze; po pogrubianiu mitrą kontrola pętli w ostrych złączach | `technika-produkcja.md` 2 | Niespójny kierunek konturów w części znaków |
+| 2026-12-14 | Font zmienny badany na narożnikach osi i położeniach pośrednich; `kontrola_odmiany` nie wykrywa wad odmiany wyjściowej; podglądy wypełniane regułą nonzero | `SKILL.md` narzędzia, `narzedzia/twlib.py` | Podgląd parzysto-nieparzysty pokazywał fałszywe dziury w nakładkach TTF; wady wspólne obu odmian uchodziły porównaniu |
+| 2026-12-14 | Porównaj wersje na pełnym zestawie: zmieniają się tylko znaki ze zlecenia, zmiany `avar`/`fvar`/masterów nazwane osobno | `SKILL.md` kontrole pomiarowe 9 | Poprawka kilku znaków zmieniła po cichu położenie instancji i kształt znaków spoza zlecenia |
+| 2026-12-14 | Ogonek w odmianach grubych: prawy górny punkt nasady na prawej krawędzi nogi, 0 ±1 j., sprawdzony też w instancjach pośrednich | `diakrytyka.md` 3 | Ogonek wystawał w bok od nogi w odmianie najgrubszej, a w instancjach pośrednich rozjeżdżał się o 10–35 j. |
+| 2026-12-14 | Przecinek pod literą ma budowę przecinka interpunkcyjnego kroju, nie kreski akutu | `diakrytyka.md` 3 | Przecinek pod ș ț ķ narysowany jako krótka kreska skośna |
+| 2026-12-14 | Odstęp akcentu od litery nie rośnie z grubością; akcent pogrubiany w górę i na boki | `diakrytyka.md` 1 | Akcenty w odmianie najgrubszej odsunięte od litery dalej niż w najcieńszej |
+| 2026-12-14 | Znak dopasowany do węższej proporcji nie jest skalowany w poziomie; grubość odtwarzana przesunięciem brzegów, test promieniowy wobec znaku pokrewnego ±3% | `rodzina-interpolacja.md` 8 | Cyfra zwężona skalowaniem miała boki łuku cieńsze od dołu i wyglądała na nierówną optycznie |
+| 2026-12-14 | Korekta grubości przesuwa prostą równolegle; pion i poziom nie mogą stać się skosem | `odmiana-z-konturu.md` 8 | Po korekcie koloru piony i poziomy kilku znaków przechyliły się o 0,5–6° |
+| 2026-12-14 | Krawędź przechodząca przez linię strefy biegnie bez uskoku większego niż 3 j. | `geometria-liter.md` 9 | Schodki na pniach przy wysokości x po dopasowaniu wysokości |
+| 2026-12-14 | Po kerningu automatycznym stała lista par klasycznych; zero w niej to błąd | `odsadki-kerning.md` 11 | Kerning liczony metodą pola zostawił zera w P. T. Y. i Wa |
+| 2026-12-14 | Font zmienny: metryki pionowe sprawdzane we wszystkich narożnikach osi, `STAT` z wartościami, `gasp` obecny | `technika-produkcja.md` 8 | Akcenty wersalików w odmianie najgrubszej przekraczały metryki; brak wartości `STAT` i tabeli `gasp` |
 | 2026-12-14 | Każdą parę liter podstawowych porównaj z tą samą parą ze znakiem z akcentem; zero przy niezerowej parze podstawowej to znak poza klasą | `odsadki-kerning.md` 7 i 11 | W kroju z gęstym kerningiem około 200 par z polskimi akcentami miało 0 zamiast −80 do −160 (To/Tó, AV/ĄV, cł/ćł) |
 | 2026-12-14 | Kerning przeniesiony do odmiany grubszej porównaj z wyjściową: znaki rosną na zewnątrz i pary się zacieśniają | `odmiana-z-konturu.md` 12 | W odmianie najgrubszej z kerningiem odmiany wyjściowej kilkaset par było ciaśniejszych o 25–30 j. |
 | 2026-12-14 | Znaki z tą samą kreską (= ÷ ≤ ≥ ± −) dostają w odmianie ten sam przyrost grubości poziomej | `odmiana-z-konturu.md` 3 | W odmianie najgrubszej poprzeczki ÷ i ≤ zostały prawie w grubości wyjściowej, a = przybrało |
