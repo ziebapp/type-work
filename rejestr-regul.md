@@ -6,6 +6,7 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-20 | Napis w polu o skośnych końcach pochyla się w tę samą stronę i o ten sam kąt co końce pola; przy końcach „\” daje się pochylenie wsteczne albo odbija pole | `rodzina-interpolacja.md` 9 | Litery pochylone w przód w ramionach emblematu ściętych w drugą stronę wyglądały na odwrócone |
 | 2026-12-14 | Każdą parę liter podstawowych porównaj z tą samą parą ze znakiem z akcentem; zero przy niezerowej parze podstawowej to znak poza klasą | `odsadki-kerning.md` 7 i 11 | W kroju z gęstym kerningiem około 200 par z polskimi akcentami miało 0 zamiast −80 do −160 (To/Tó, AV/ĄV, cł/ćł) |
 | 2026-12-14 | Kerning przeniesiony do odmiany grubszej porównaj z wyjściową: znaki rosną na zewnątrz i pary się zacieśniają | `odmiana-z-konturu.md` 12 | W odmianie najgrubszej z kerningiem odmiany wyjściowej kilkaset par było ciaśniejszych o 25–30 j. |
 | 2026-12-14 | Znaki z tą samą kreską (= ÷ ≤ ≥ ± −) dostają w odmianie ten sam przyrost grubości poziomej | `odmiana-z-konturu.md` 3 | W odmianie najgrubszej poprzeczki ÷ i ≤ zostały prawie w grubości wyjściowej, a = przybrało |

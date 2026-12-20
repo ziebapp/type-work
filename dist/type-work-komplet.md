@@ -878,6 +878,8 @@ Węzły gładkie o skośnych uchwytach (rdzeń S, przejścia w a, g, ogonki) spr
 
 **Kąt.** Zwykle 4–14° (pochylone bezszeryfowe 9–12°). Większe kąty są możliwe w krojach tytułowych, ale wymagają dużo więcej korekt. Kąt wpisuje się w metryki fontu (kąt kursywy, nachylenie kursora); od tej chwili odsadki liczy się wzdłuż pochylenia, a nie w pionie. Oś ścinania ustaw na połowie wysokości x (w kroju wersalikowym na połowie wersalika): znak nie ucieka wtedy w bok, a odsadki i kerning antykwy pozostają ważne. Zapisz tę wysokość w parametrach, bo zależy od niej przesunięcie kursora.
 
+**Kierunek i kąt w polu o skośnych końcach.** Napis wpisany w równoległobok, ramię emblematu albo ściętą belkę pochyla się w tę samą stronę co końce pola i o ten sam kąt: pnie mają być równoległe do końców (test: kąt pnia minus kąt końca pola = 0°). Końce „/” → pochylenie w przód; końce „\” → pochylenie wsteczne. Jeśli ma zostać pochylenie w przód, odbij pole, nie litery. Obrót napisu o 180° nic nie daje, bo nie zmienia kierunku pochylenia. Przy dużym kącie (np. 30° w polu zbudowanym na trójkącie równobocznym) licz litery z odmiany prostej, nie z pochylonej, i przywróć grubości: przesunięcie krawędzi na zewnątrz = ½ · T(n) · (1 − 1/f), gdzie T(n) to grubość kreski w odmianie prostej dla normalnej n, a f = √(nx² + (ny − k·nx)²), k = tan kąta ze znakiem. W M i N daj około połowy tej korekty i poszerz znak o 6–8% przed ścięciem, inaczej wcięcia się zatykają. Odstęp liter od linii pola: nie mniej niż odstęp między literami.
+
 **Co psuje samo ścinanie i jak to naprawić.** Ścinanie (shear) jest przekształceniem matematycznym, które każdą część znaku zniekształca inaczej. Cel korekty: grubości i kontrast jak w antykwie, przy zachowanym kącie.
 
 | Element | Skutek ścinania | Korekta |
@@ -1370,6 +1372,7 @@ Zapis nowej pozycji: wiersz na górze tabeli. Bez nazw źródeł, krojów, proje
 
 | Data | Reguła | Gdzie | Co ją wywołało |
 |---|---|---|---|
+| 2026-12-20 | Napis w polu o skośnych końcach pochyla się w tę samą stronę i o ten sam kąt co końce pola; przy końcach „\” daje się pochylenie wsteczne albo odbija pole | `rodzina-interpolacja.md` 9 | Litery pochylone w przód w ramionach emblematu ściętych w drugą stronę wyglądały na odwrócone |
 | 2026-12-14 | Każdą parę liter podstawowych porównaj z tą samą parą ze znakiem z akcentem; zero przy niezerowej parze podstawowej to znak poza klasą | `odsadki-kerning.md` 7 i 11 | W kroju z gęstym kerningiem około 200 par z polskimi akcentami miało 0 zamiast −80 do −160 (To/Tó, AV/ĄV, cł/ćł) |
 | 2026-12-14 | Kerning przeniesiony do odmiany grubszej porównaj z wyjściową: znaki rosną na zewnątrz i pary się zacieśniają | `odmiana-z-konturu.md` 12 | W odmianie najgrubszej z kerningiem odmiany wyjściowej kilkaset par było ciaśniejszych o 25–30 j. |
 | 2026-12-14 | Znaki z tą samą kreską (= ÷ ≤ ≥ ± −) dostają w odmianie ten sam przyrost grubości poziomej | `odmiana-z-konturu.md` 3 | W odmianie najgrubszej poprzeczki ÷ i ≤ zostały prawie w grubości wyjściowej, a = przybrało |

@@ -116,6 +116,8 @@ Węzły gładkie o skośnych uchwytach (rdzeń S, przejścia w a, g, ogonki) spr
 
 **Kąt.** Zwykle 4–14° (pochylone bezszeryfowe 9–12°). Większe kąty są możliwe w krojach tytułowych, ale wymagają dużo więcej korekt. Kąt wpisuje się w metryki fontu (kąt kursywy, nachylenie kursora); od tej chwili odsadki liczy się wzdłuż pochylenia, a nie w pionie. Oś ścinania ustaw na połowie wysokości x (w kroju wersalikowym na połowie wersalika): znak nie ucieka wtedy w bok, a odsadki i kerning antykwy pozostają ważne. Zapisz tę wysokość w parametrach, bo zależy od niej przesunięcie kursora.
 
+**Kierunek i kąt w polu o skośnych końcach.** Napis wpisany w równoległobok, ramię emblematu albo ściętą belkę pochyla się w tę samą stronę co końce pola i o ten sam kąt: pnie mają być równoległe do końców (test: kąt pnia minus kąt końca pola = 0°). Końce „/” → pochylenie w przód; końce „\” → pochylenie wsteczne. Jeśli ma zostać pochylenie w przód, odbij pole, nie litery. Obrót napisu o 180° nic nie daje, bo nie zmienia kierunku pochylenia. Przy dużym kącie (np. 30° w polu zbudowanym na trójkącie równobocznym) licz litery z odmiany prostej, nie z pochylonej, i przywróć grubości: przesunięcie krawędzi na zewnątrz = ½ · T(n) · (1 − 1/f), gdzie T(n) to grubość kreski w odmianie prostej dla normalnej n, a f = √(nx² + (ny − k·nx)²), k = tan kąta ze znakiem. W M i N daj około połowy tej korekty i poszerz znak o 6–8% przed ścięciem, inaczej wcięcia się zatykają. Odstęp liter od linii pola: nie mniej niż odstęp między literami.
+
 **Co psuje samo ścinanie i jak to naprawić.** Ścinanie (shear) jest przekształceniem matematycznym, które każdą część znaku zniekształca inaczej. Cel korekty: grubości i kontrast jak w antykwie, przy zachowanym kącie.
 
 | Element | Skutek ścinania | Korekta |
